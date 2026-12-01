@@ -95,13 +95,13 @@
 .pz-totaal b { font: 600 30px/1 var(--mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .pz-jaarregel { margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: var(--pz-zacht); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
 
-/* ── 5 · twaalf maanden, twee gratis ────────────────────── */
+/* ── 5 · twaalf maanden, twee kosteloos ────────────────────── */
 .pz-jaar-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .pz-jaar-wrap .sub { font-size: 17px; line-height: 1.6; }
 .pz-maanden { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .pz-maanden li { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 2px; border-radius: var(--r-m); background: var(--card); border: 1px solid var(--line); font: 600 15px var(--ui); color: var(--ink-2); }
 .pz-maanden li.gratis { border: 1.5px dashed var(--act); background: var(--pz-zacht); color: var(--act); }
-.pz-maanden li.gratis::after { content: "gratis"; font: 500 12px var(--ui); }
+.pz-maanden li.gratis::after { content: "kosteloos"; font: 500 12px var(--ui); }
 
 /* ── 8 · slot ───────────────────────────────────────────── */
 .pz-slot .wrap { display: grid; justify-items: center; gap: 18px; text-align: center; }

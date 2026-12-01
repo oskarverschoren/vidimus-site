@@ -52,8 +52,8 @@
     ? { per: "records per month", gratisDeel: "a month: within the free tier", perMaand: "a month, excl. VAT", reg: "records",
         eerste: (g) => `, the first ${g} free`, bron: (b) => (b === 1 ? "sensor or logger" : "sensors or loggers") + ", the first one free",
         minimum: (m) => `topped up to the minimum of ${m}` }
-    : { per: "registraties per maand", gratisDeel: "per maand: binnen het gratis deel", perMaand: "per maand, excl. btw", reg: "registraties",
-        eerste: (g) => `, de eerste ${g} gratis`, bron: (b) => (b === 1 ? "sensor of logger" : "sensoren of loggers") + ", de eerste gratis",
+    : { per: "registraties per maand", gratisDeel: "per maand: binnen het kosteloze deel", perMaand: "per maand, excl. btw", reg: "registraties",
+        eerste: (g) => `, de eerste ${g} kosteloos`, bron: (b) => (b === 1 ? "sensor of logger" : "sensoren of loggers") + ", de eerste kosteloos",
         minimum: (m) => `aangevuld tot het minimum van ${m}` };
   const sensoren = $("#hbB");
   const getal = (el, hi) => { const n = Math.round(Number(el.value)); return Number.isFinite(n) ? Math.max(0, Math.min(hi, n)) : 0; };

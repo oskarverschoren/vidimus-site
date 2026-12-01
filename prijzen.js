@@ -23,13 +23,13 @@
     mail: (n, b, jaar, prijs) => `Hello Oskar,\n\nPlease send me a quote for this set-up:\n- Records per month: ${aantal(n)}\n- Sensors or loggers: ${aantal(b)}\n- Contract: ${jaar ? "annual contract" : "monthly"}\n- Indicative price: ${prijs} a month, excl. VAT\n\nMy company and phone number:\n`,
     onderwerp: (n, b) => `Vidimus quote: ${aantal(n)} records, ${aantal(b)} ${b === 1 ? "sensor" : "sensors"}`,
   } : {
-    gratisDeel: "per maand: binnen het gratis deel", vastJaar: "per maand, vast voor 12 maanden", perMaand: "per maand",
-    reg: (n, g) => `${n} registraties${g ? `, de eerste ${g} gratis` : ""}`,
-    bron: (n, b) => `${n} ${b === 1 ? "sensor of logger" : "sensoren of loggers"}, de eerste gratis`,
-    minimum: (m) => `Aangevuld tot het minimum van ${m}`, jaar: "Jaarcontract, 2 maanden gratis",
+    gratisDeel: "per maand: binnen het kosteloze deel", vastJaar: "per maand, vast voor 12 maanden", perMaand: "per maand",
+    reg: (n, g) => `${n} registraties${g ? `, de eerste ${g} kosteloos` : ""}`,
+    bron: (n, b) => `${n} ${b === 1 ? "sensor of logger" : "sensoren of loggers"}, de eerste kosteloos`,
+    minimum: (m) => `Aangevuld tot het minimum van ${m}`, jaar: "Jaarcontract, 2 maanden kosteloos",
     offerte: "Boven een miljoen registraties per maand maken we samen een offerte.",
     bespaart: (x) => `U bespaart ${x} per jaar. Meer gebruik wordt per kwartaal verrekend.`,
-    geenZin: "Binnen het gratis deel heeft een jaarcontract geen zin.", schatting: "Een schatting. U betaalt altijd wat u echt gebruikt.",
+    geenZin: "Binnen het kosteloze deel heeft een jaarcontract geen zin.", schatting: "Een schatting. U betaalt altijd wat u echt gebruikt.",
     mail: (n, b, jaar, prijs) => `Dag Oskar,\n\nGraag een offerte voor deze samenstelling:\n- Registraties per maand: ${n}\n- Sensoren of loggers: ${b}\n- Contract: ${jaar ? "jaarcontract" : "per maand"}\n- Richtprijs: ${prijs} per maand, excl. btw\n\nMijn bedrijf en telefoonnummer:\n`,
     onderwerp: (n, b) => `Offerte Vidimus: ${n} registraties, ${b} sensoren`,
   });
