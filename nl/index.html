@@ -259,7 +259,7 @@
         <a class="xbtn hb-ghost" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Plan 15 minuten</span></a>
       </div>
       <ul class="hb-specs" aria-label="De techniek achter elke registratie">
-        <li>SHA-256</li><li>Ed25519</li><li>RFC 3161</li><li>eIDAS per groep</li><li>Bitcoin</li><li>EU</li>
+        <li>SHA-256</li><li>Ed25519</li><li>ML-DSA</li><li>RFC 3161</li><li>eIDAS per groep</li><li>Bitcoin</li><li>EU</li>
       </ul>
       <p class="hb-micro">Een eerste test met uw eigen gegevens is kosteloos, zonder betaalgegevens. <a href="#demo">Of vervals eerst zelf een vrachtbrief</a></p>
       <div class="hb-winkels"><span>Op de werkvloer met de app</span><a href="https://apps.apple.com/be/app/vidimus/id6807447618" rel="noopener noreferrer"><img src="../assets/badges/app-store-nl.svg" width="120" height="40" alt="Download in de App Store"></a><a href="https://play.google.com/store/apps/details?id=be.vidimus.app" rel="noopener noreferrer"><img src="../assets/badges/google-play-nl.png" width="134" height="52" alt="Ontdek het op Google Play"></a></div>
@@ -363,9 +363,9 @@
       <li class="hb-stap">
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-sleutel"/></svg></span>
         <span class="hb-stap-nr">02 · handtekening</span>
-        <h3>Ed25519</h3>
-        <p>Getekend met de sleutel van het toestel of van uw systeem. Tekent de ontvanger mee, dan met een eigen sleutel op een eigen telefoon.</p>
-        <code>sleutel per toestel · per systeem</code>
+        <h3>Ed25519 <small>+ ML-DSA</small></h3>
+        <p>Getekend met de sleutel van het toestel of van uw systeem. Tekent de ontvanger mee, dan met een eigen sleutel op een eigen telefoon. Vidimus zet er een post-kwantum handtekening naast (ML-DSA, FIPS 204) die de vingerafdruk, wie tekende en die handtekening aan elkaar bindt.</p>
+        <code>sleutel per toestel · + ML-DSA, post-kwantum</code>
       </li>
       <li class="hb-stap">
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-klok"/></svg></span>
@@ -382,7 +382,7 @@
         <code>opentimestamps · .ots in de bundel</code>
       </li>
     </ol>
-    <p class="hb-keten-voet"><span>Na te rekenen met</span><code>openssl ts</code><code>EU DSS</code><code>ots verify</code><code>verify_bundle.py</code><a href="techniek.html">Eén registratie van begin tot bewijs<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="hb-keten-voet"><span>Na te rekenen met</span><code>openssl ts</code><code>EU DSS</code><code>ots verify</code><code>verify_bundle.py</code><code>verify_pq.py</code><a href="techniek.html">Eén registratie van begin tot bewijs<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 

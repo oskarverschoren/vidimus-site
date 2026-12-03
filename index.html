@@ -259,7 +259,7 @@
         <a class="xbtn hb-ghost" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Book 15 minutes</span></a>
       </div>
       <ul class="hb-specs" aria-label="The technology behind every record">
-        <li>SHA-256</li><li>Ed25519</li><li>RFC 3161</li><li>eIDAS per group</li><li>Bitcoin</li><li>EU</li>
+        <li>SHA-256</li><li>Ed25519</li><li>ML-DSA</li><li>RFC 3161</li><li>eIDAS per group</li><li>Bitcoin</li><li>EU</li>
       </ul>
       <p class="hb-micro">A first test with your own data is free of charge, no payment details needed. <a href="#demo">Or first try to forge a consignment note yourself</a></p>
       <div class="hb-winkels"><span>On the job with the app</span><a href="https://apps.apple.com/be/app/vidimus/id6807447618" rel="noopener noreferrer"><img src="assets/badges/app-store-nl.svg" width="120" height="40" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=be.vidimus.app" rel="noopener noreferrer"><img src="assets/badges/google-play-nl.png" width="134" height="52" alt="Get it on Google Play"></a></div>
@@ -363,9 +363,9 @@
       <li class="hb-stap">
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-sleutel"/></svg></span>
         <span class="hb-stap-nr">02 · signature</span>
-        <h3>Ed25519</h3>
-        <p>Signed with the key of the device or of your system. If the recipient co-signs, they do so with their own key on their own phone.</p>
-        <code>key per device · per system</code>
+        <h3>Ed25519 <small>+ ML-DSA</small></h3>
+        <p>Signed with the key of the device or of your system. If the recipient co-signs, they do so with their own key on their own phone. Vidimus adds a post-quantum signature alongside it (ML-DSA, FIPS 204) that binds the fingerprint, who signed and that signature together.</p>
+        <code>key per device · + ML-DSA, post-quantum</code>
       </li>
       <li class="hb-stap">
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-klok"/></svg></span>
@@ -382,7 +382,7 @@
         <code>opentimestamps · .ots in the bundle</code>
       </li>
     </ol>
-    <p class="hb-keten-voet"><span>Recompute with</span><code>openssl ts</code><code>EU DSS</code><code>ots verify</code><code>verify_bundle.py</code><a href="technology.html">One record from start to proof<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    <p class="hb-keten-voet"><span>Recompute with</span><code>openssl ts</code><code>EU DSS</code><code>ots verify</code><code>verify_bundle.py</code><code>verify_pq.py</code><a href="technology.html">One record from start to proof<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
