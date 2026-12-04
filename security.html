@@ -94,7 +94,7 @@
 <section class="sec" aria-labelledby="s4">
   <div class="wrap">
     <div class="sec-lbl kop rv"><h2 id="s4">Access and connection<span class="dot">.</span></h2><span class="lbl">04</span></div>
-    <ul class="todo rv"><li><span><b>Encrypted transport</b> with TLS, HSTS enabled; headers against clickjacking and content sniffing; camera and location only for the app itself.</span></li><li><span><b>Sessions</b> of twelve hours, signed cookies, two-step verification available under Account.</span></li><li><span><b>API keys</b> per organisation, revocable; systems sign with their own system key and measurement sources with their own key, never with a personal one.</span></li><li><span><b>No trackers.</b> No advertising networks, no analytics services. Fonts are loaded from Google Fonts; that is the only external request from your browser.</span></li></ul>
+    <ul class="todo rv"><li><span><b>Encrypted transport</b> with TLS 1.3 and a post-quantum key exchange (X25519MLKEM768, ML-KEM from FIPS 203) for clients that support it, older devices via TLS 1.2; HSTS enabled; headers against clickjacking and content sniffing; camera and location only for the app itself.</span></li><li><span><b>Sessions</b> of twelve hours, signed cookies, two-step verification available under Account.</span></li><li><span><b>API keys</b> per organisation, revocable; systems sign with their own system key and measurement sources with their own key, never with a personal one.</span></li><li><span><b>No trackers.</b> No advertising networks, no analytics services. Fonts are loaded from Google Fonts; that is the only external request from your browser.</span></li></ul>
   </div>
 </section>
 <section class="sec" aria-labelledby="s5">
