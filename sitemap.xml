@@ -438,6 +438,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/temperature-logger-proof.html"/>
   </url>
   <url>
+    <loc>https://vidimus.be/cryptographic-proof.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/cryptografisch-bewijs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidimus.be/cryptographic-proof.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/cryptographic-proof.html"/>
+  </url>
+  <url>
+    <loc>https://vidimus.be/nl/cryptografisch-bewijs.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/cryptografisch-bewijs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidimus.be/cryptographic-proof.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/cryptographic-proof.html"/>
+  </url>
+  <url>
     <loc>https://vidimus.be/worm-storage-proof.html</loc>
     <lastmod>2026-11-16</lastmod>
     <xhtml:link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/worm-opslag-bewijs.html"/>

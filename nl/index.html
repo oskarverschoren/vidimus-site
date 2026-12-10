@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F3F6">
-<title>Vidimus — de verankeringslaag voor uw data</title>
-<meta name="description" content="Vidimus verankert wat uw mensen, toestellen en systemen vastleggen: SHA-256, Ed25519 en een externe tijdstempel binnen vijf minuten. 100 per maand kosteloos.">
+<title>Vidimus — cryptografisch bewijs voor uw bedrijfsgegevens | vidimus.be</title>
+<meta name="description" content="Cryptografisch bewijs voor leveringen, foto's, documenten en sensordata: vingerafdruk, handtekening en externe tijdstempel binnen vijf minuten. Zelf na te rekenen. 100 per maand kosteloos.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
 <link rel="icon" type="image/x-icon" href="../favicon.ico?v=3" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="../favicon-48.png?v=3" sizes="48x48">
@@ -33,7 +33,7 @@
 <link rel="alternate" hreflang="x-default" href="https://vidimus.be/">
 <!-- /seo:hreflang -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="Vidimus"><meta property="og:locale" content="nl_BE">
-<meta property="og:title" content="Vidimus — de verankeringslaag voor uw data"><meta property="og:description" content="Vidimus verankert wat uw mensen, toestellen en systemen vastleggen: SHA-256, Ed25519 en een externe tijdstempel binnen vijf minuten. 100 per maand kosteloos."><meta property="og:url" content="https://vidimus.be/nl/"><meta property="og:image" content="https://vidimus.be/assets/og/controle-echt.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Vidimus — cryptografisch bewijs voor uw bedrijfsgegevens | vidimus.be"><meta property="og:description" content="Cryptografisch bewijs voor leveringen, foto's, documenten en sensordata: vingerafdruk, handtekening en externe tijdstempel binnen vijf minuten. Zelf na te rekenen. 100 per maand kosteloos."><meta property="og:url" content="https://vidimus.be/nl/"><meta property="og:image" content="https://vidimus.be/assets/og/controle-echt.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vidimus.be/assets/og/controle-echt.jpg">
 <!-- seo:org -->
 <script type="application/ld+json">
@@ -46,7 +46,9 @@
    "name": "Vidimus",
    "legalName": "VO Initiatives BV",
    "url": "https://vidimus.be/",
-   "logo": "https://vidimus.be/favicon-192.png",
+   "logo": {"@type": "ImageObject", "url": "https://vidimus.be/assets/logo-512.png", "width": 512, "height": 512},
+   "alternateName": ["vidimus.be", "Vidimus Belgium"],
+   "knowsAbout": ["cryptographic proof", "cryptografisch bewijs", "SHA-256", "Ed25519", "RFC 3161 timestamp", "qualified timestamp eIDAS", "evidence of business records", "WORM storage", "OpenTimestamps"],
    "image": "https://vidimus.be/assets/og/controle-echt.jpg",
    "foundingDate": "2023-08-31",
    "founder": {
@@ -79,6 +81,7 @@
    "@id": "https://vidimus.be/#website",
    "url": "https://vidimus.be/",
    "name": "Vidimus",
+   "alternateName": ["vidimus.be", "Vidimus Belgium"],
    "inLanguage": "nl-BE",
    "publisher": {
     "@id": "https://vidimus.be/#organization"
