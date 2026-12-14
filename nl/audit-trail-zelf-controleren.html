@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="nl" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F3F6">
+<title>Een audit trail die iedereen zelf controleert: elke wijziging valt op | Vidimus</title>
+<meta name="description" content="Hoe houdt u bedrijfsregistraties bij waarin elke latere wijziging opvalt, en die iedereen buiten uw eigen systeem kan nakijken? Vingerafdruk, handtekening, externe tijdstempel en een hashketen.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3">
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=3" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="../favicon-192.png?v=3" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=20261008b">
+<link rel="stylesheet" href="../inner.css">
+<link rel="stylesheet" href="../product.css?v=20261028a">
+<link rel="stylesheet" href="../menu.css?v=20261102a">
+<link rel="stylesheet" href="../antwoord.css?v=20261029a">
+<link rel="stylesheet" href="../taal.css?v=20261116a">
+
+<link rel="canonical" href="https://vidimus.be/nl/audit-trail-zelf-controleren.html">
+<!-- seo:hreflang -->
+<link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/audit-trail-zelf-controleren.html">
+<link rel="alternate" hreflang="en" href="https://vidimus.be/tamper-evident-records.html">
+<link rel="alternate" hreflang="x-default" href="https://vidimus.be/tamper-evident-records.html">
+<!-- /seo:hreflang -->
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vidimus"><meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Een audit trail die iedereen zelf controleert: elke wijziging valt op | Vidimus"><meta property="og:description" content="Hoe houdt u bedrijfsregistraties bij waarin elke latere wijziging opvalt, en die iedereen buiten uw eigen systeem kan nakijken? Vingerafdruk, handtekening, externe tijdstempel en een hashketen."><meta property="og:url" content="https://vidimus.be/nl/audit-trail-zelf-controleren.html"><meta property="og:image" content="https://vidimus.be/assets/og/reg-databank.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vidimus.be/assets/og/reg-databank.jpg">
+<!-- seo:faq -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://vidimus.be/nl/audit-trail-zelf-controleren.html#faq",
+ "url": "https://vidimus.be/nl/audit-trail-zelf-controleren.html",
+ "inLanguage": "nl-BE",
+ "publisher": {
+  "@id": "https://vidimus.be/#organization"
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Wat betekent 'elke wijziging valt op'?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dat een wijziging niet onopgemerkt blijft. Het betekent niet dat niemand gegevens kan proberen te wijzigen, wel dat iedereen die nakijkt, ziet dat er iets veranderde."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Volstaat onze eigen audit log niet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Een audit log toont wie wat deed in uw systeem, en blijft nuttig. Wat hij alleen niet kan tonen, is dat de log zelf niet gewijzigd werd door iemand met toegang tot dat systeem. Een vingerafdruk, een handtekening en een externe tijdstempel kunnen buiten dat systeem nagekeken worden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik het nakijken zonder Vidimus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Elke registratie heeft een bewijsbundel met de inhoud, de certificaten, de tijdstempelbestanden en een controlescript (verify_bundle.py). Het hashlab rekent vingerafdrukken na in uw browser, zonder iets op te laden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe snel ligt een registratie vast?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De vingerafdruk en de handtekeningen meteen. De externe tijdstempel volgt binnen vijf minuten, het Bitcoin-anker later, zodra het blok bevestigd is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wat kost het?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De eerste 100 registraties per maand zijn kosteloos. Daarna betaalt u per registratie, zonder abonnement."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://vidimus.be/nl/audit-trail-zelf-controleren.html#article",
+ "headline": "Hoe houdt u registraties bij waarin elke wijziging opvalt, en die iedereen zelf kan nakijken?",
+ "url": "https://vidimus.be/nl/audit-trail-zelf-controleren.html",
+ "inLanguage": "nl-BE",
+ "dateModified": "2026-12-14",
+ "author": {
+  "@type": "Person",
+  "name": "Oskar Verschoren"
+ },
+ "publisher": {
+  "@id": "https://vidimus.be/#organization"
+ },
+ "about": [
+  "audit trail",
+  "cryptografisch bewijs",
+  "SHA-256",
+  "Ed25519",
+  "ML-DSA-65",
+  "RFC 3161",
+  "OpenTimestamps"
+ ]
+}
+</script>
+<!-- /seo:faq -->
+</head>
+<body>
+<!-- 14/12/2026 · antwoordpagina 'audit trail zelf controleren' (branch seo-5, marketingchat). Alleen wat vandaag live is. -->
+<div class="ambient" aria-hidden="true"></div>
+
+<svg class="sr-sprite" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mark" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="6" fill="#0B0F17"/><path d="M9.5 16.5l3.5 3.5 7-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><rect x="22.2" y="17.3" width="3.4" height="3.4" rx=".5" fill="#1E4FD8"/></symbol>
+</defs></svg>
+
+<header class="site">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Vidimus</span></a>
+  <nav class="topnav" aria-label="Hoofdnavigatie">
+    <div class="nav-prod">
+      <button class="nav-prod-knop" type="button" aria-expanded="false" aria-controls="nav-producten">Producten<svg class="nav-pijl" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="nav-producten" hidden>
+        <ul class="mega-lijst">
+          <li><a class="mega-item" href="app.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="mega-tekst"><b>Vidimus App</b><span>Leveringen, schade en overdrachten ter plekke, getekend door beide partijen.</span></span></a></li>
+          <li><a class="mega-item" href="sensor.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="12" rx="2.5"/><path d="M12 8.5V3.5"/><path d="M9 15.5v1.5M12 13v4M15 14v3"/></svg></span><span class="mega-tekst"><b>Vidimus Sensor</b><span>Loggers, meters en weegbruggen sturen metingen; elke meting apart verankerd.</span></span></a></li>
+          <li><a class="mega-item" href="data.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="mega-tekst"><b>Vidimus Data</b><span>Momentopnames van databanken en mappen, en webpagina's zoals ze online stonden.</span></span></a></li>
+          <li><a class="mega-item" href="productpaspoort.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13.5 13.5h2v2h-2z"/></svg></span><span class="mega-tekst"><b>Vidimus Productpaspoort</b><span>Een code met QR-label per object en een lijn van overdrachten, getekend door houder en ontvanger.</span></span></a></li>
+          <li class="mega-breed"><a class="mega-item" href="prive.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4v-1.4M12 17v-1.4M8.4 12H7M17 12h-1.4"/></svg></span><span class="mega-tekst"><b>Vidimus Privé <em class="mega-wacht">Op aanvraag</em></b><span>Een eigen omgeving voor één organisatie: eigen sleutels, eigen adres, tijdstempels en ankers van buiten.</span></span></a></li>
+        </ul>
+        <div class="mega-zij">
+          <a class="mega-soft" href="partners.html"><em>Vidimus voor software</em><b>Bouwt u een TMS, WMS of ERP?</b><span>Lever bewijs in uw eigen product via de partner-API: referral, reseller of integrator.</span><i>Partner worden<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+          <a class="mega-alle" href="index.html#producten">Alle producten naast elkaar<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <a href="hoe-het-werkt.html">Hoe het werkt</a>
+    <a href="prijzen.html">Prijzen</a>
+    <a href="juridisch.html">Juridisch</a>
+  </nav>
+  <div class="top-cta">
+    <a class="top-help" href="help.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Uitlegvideo's</a>
+    <a class="top-taal" href="../tamper-evident-records.html" hreflang="en" lang="en" aria-label="English version of this page">EN</a>
+    <a class="top-login" href="https://app.vidimus.be/login">Inloggen</a>
+    <a class="top-start" href="https://app.vidimus.be/aanmelden">Start kosteloos</a>
+  </div>
+</header>
+
+<main>
+<section class="page-hero" aria-labelledby="vraag-h">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">VIDIMUS</a><i>/</i><a href="vragen.html">VRAGEN</a><i>/</i><span class="lbl aw-hier">AUDIT TRAIL</span></p>
+    <h1 class="disp aw-vraag" id="vraag-h">Hoe houdt u registraties bij waarin elke wijziging opvalt, en die iedereen zelf kan nakijken?</h1>
+    <p class="aw-kort" id="kort-antwoord"><span class="aw-label">Kort antwoord</span>Een registratie is aantoonbaar ongewijzigd als elke latere wijziging opvalt. Dat bereikt u door ze vast te leggen op het moment dat ze ontstaat: een SHA-256-vingerafdruk van de inhoud, een handtekening (Ed25519, met een post-kwantum ML-DSA-65-handtekening ernaast) en een externe RFC 3161-tijdstempel binnen vijf minuten. Elke registratie hasht ook de vorige, dus wie er één wijzigt of verwijdert, breekt de keten. <b>Uw eigen audit log blijft nuttig; dit bewijs kan bovendien buiten uw systeem nagekeken worden, door iedereen.</b></p>
+    <p class="aw-datum">Bijgewerkt op 14 december 2026 · Oskar Verschoren, Vidimus (VO Initiatives BV, Antwerpen)</p>
+    <div class="hero-actions">
+      <a class="xbtn red steel" href="https://app.vidimus.be/aanmelden"><span>Start kosteloos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="xbtn" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Plan 15 minuten</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s1-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">01 / ZO WERKT HET</span>
+      <h2 class="disp" id="s1-h">Waardoor elke wijziging opvalt<span class="aw-punt">.</span></h2>
+    </div>
+    <ol class="aw-stappen rv">
+      <li><h3>Vingerafdruk op het moment van vastleggen<small>sha-256</small></h3><p>Bij het vastleggen krijgen de inhoud en elk bijgevoegd bestand een SHA-256-vingerafdruk. Verandert later één teken of één pixel, dan klopt de vingerafdruk niet meer.</p></li>
+      <li><h3>Handtekening<small>ed25519 · ml-dsa-65</small></h3><p>De vingerafdruk wordt getekend met Ed25519 en daarnaast met ML-DSA-65 (FIPS 204), een post-kwantum handtekening. De handtekeningen horen bij precies die inhoud.</p></li>
+      <li><h3>Externe tijdstempel<small>rfc 3161</small></h3><p>Binnen vijf minuten tekent een externe tijdstempeldienst het tijdstip van de groep waarin de registratie zit. Niemand kan dat moment achteraf vroeger zetten, ook Vidimus niet.</p></li>
+      <li><h3>Keten en anker<small>hashketen · opentimestamps · bitcoin</small></h3><p>Elke registratie hasht de vorige, en de groep gaat ook via OpenTimestamps in Bitcoin. Een registratie die achteraf gewijzigd, verwijderd of vroeger gedateerd wordt, breekt de keten.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s2-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02 / KIJK HET NA</span>
+      <h2 class="disp" id="s2-h">Kijk een echte registratie zelf na<span class="aw-punt">.</span></h2>
+    </div>
+    <p class="aw-tekst">Deze openbare demoregistratie bevat 18 paletten diepvriesgoederen. Open ze en bekijk de vingerafdruk, de handtekeningen en de tijdstempel. Probeer daarna op de homepage een getal te wijzigen in een getekende vrachtbrief: de controles vallen live weg, in uw eigen browser.</p>
+    <div class="hero-actions">
+      <a class="xbtn red steel" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open de demoregistratie</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="xbtn" href="index.html#demo"><span>Probeer te vervalsen</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s3-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03 / WAAR</span>
+      <h2 class="disp" id="s3-h">Waar het telt<span class="aw-punt">.</span></h2>
+    </div>
+    <div class="aw-tabel-wrap rv">
+      <table class="aw-tabel">
+        <caption>Waar het telt</caption>
+        <thead><tr><th scope="col">registratie</th><th scope="col">wat er mis kan gaan</th><th scope="col">wat het bewijs toont</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="temperatuurlogger-bewijs.html">Temperatuurlogs</a></th><td>waarden achteraf ingevuld of aangepast</td><td>wanneer elke waarde vastgelegd werd, en dat ze niet veranderde</td></tr>
+          <tr><th scope="row"><a href="aflevering-betwist-cmr.html">Vrachtbrieven en CMR</a></th><td>een aantal dat verandert zodra er discussie is</td><td>wat getekend werd, en wanneer</td></tr>
+          <tr><th scope="row"><a href="plaatsbeschrijving-betwist.html">Plaatsbeschrijvingen</a></th><td>een vaststelling die verdwijnt of herschreven wordt</td><td>het verslag zoals het op die dag was</td></tr>
+          <tr><th scope="row"><a href="afgiftestaat-schade.html">Afgifte van materieel</a></th><td>schade die er al was, of niet</td><td>foto&#x27;s met plaats en tijd, ongewijzigd sindsdien</td></tr>
+          <tr><th scope="row"><a href="databank-bewijs-na-hack.html">Een databank na een inbraak</a></th><td>niemand weet wat de aanvaller wijzigde</td><td>welke registraties van vóór de aanval ongewijzigd zijn</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s4-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04 / GRENZEN</span>
+      <h2 class="disp" id="s4-h">Wat het niet bewijst<span class="aw-punt">.</span></h2>
+    </div>
+    <ul class="todo rv">
+      <li><span><b>Dat de inhoud juist is.</b> Een verkeerde invoer blijft verkeerd. Het bewijs toont wanneer ze vastgelegd werd, door wie, en dat ze daarna niet veranderde.</span></li>
+      <li><span><b>Wat nooit vastgelegd werd.</b> Registraties die u niet naar Vidimus stuurt, vallen erbuiten.</span></li>
+      <li><span><b>Wat er vóór het vastleggen gebeurde.</b> Het bewijs begint op het moment van vastleggen. Leg zo dicht mogelijk bij de bron vast: een logger, de app ter plaatse, of een koppeling vanuit uw eigen systeem.</span></li>
+      <li><span><b>Wie gelijk heeft.</b> Tussen ondernemingen weegt de rechter al het bewijs (art. 8.11 Burgerlijk Wetboek). Geen juridisch advies.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s5-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">05 / VRAGEN</span>
+      <h2 class="disp" id="s5-h">Veelgestelde vragen<span class="aw-punt">.</span></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Wat betekent &#x27;elke wijziging valt op&#x27;?</summary><p class="a">Dat een wijziging niet onopgemerkt blijft. Het betekent niet dat niemand gegevens kan proberen te wijzigen, wel dat iedereen die nakijkt, ziet dat er iets veranderde.</p></details>
+      <details><summary>Volstaat onze eigen audit log niet?</summary><p class="a">Een audit log toont wie wat deed in uw systeem, en blijft nuttig. Wat hij alleen niet kan tonen, is dat de log zelf niet gewijzigd werd door iemand met toegang tot dat systeem. Een vingerafdruk, een handtekening en een externe tijdstempel kunnen buiten dat systeem nagekeken worden.</p></details>
+      <details><summary>Kan ik het nakijken zonder Vidimus?</summary><p class="a">Ja. Elke registratie heeft een bewijsbundel met de inhoud, de certificaten, de tijdstempelbestanden en een controlescript (verify_bundle.py). Het hashlab rekent vingerafdrukken na in uw browser, zonder iets op te laden.</p></details>
+      <details><summary>Hoe snel ligt een registratie vast?</summary><p class="a">De vingerafdruk en de handtekeningen meteen. De externe tijdstempel volgt binnen vijf minuten, het Bitcoin-anker later, zodra het blok bevestigd is.</p></details>
+      <details><summary>Wat kost het?</summary><p class="a">De eerste 100 registraties per maand zijn kosteloos. Daarna betaalt u per registratie, zonder abonnement.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="verder-h">
+  <div class="wrap">
+    <h2 id="verder-h" class="disp aw-klein">Verder lezen<span class="aw-punt">.</span></h2>
+    <ul class="related">
+      <li><a href="cryptografisch-bewijs.html"><span class="lbl">BASIS</span><b>Wat is cryptografisch bewijs, en wat toont het niet?</b></a></li>
+      <li><a href="verificatie.html"><span class="lbl">VERIFICATIE</span><b>Zelf narekenen, voor deskundigen</b></a></li>
+      <li><a href="hoe-het-werkt.html"><span class="lbl">HOE HET WERKT</span><b>Van registratie tot bewijs, in zeven stappen</b></a></li>
+      <li><a href="prijzen.html"><span class="lbl">PRIJZEN</span><b>Kosteloos beginnen, betalen per gebruik</b></a></li>
+    </ul>
+    <h2 id="meer-h" class="disp aw-klein">Meer vragen en antwoorden<span class="aw-punt">.</span></h2>
+    <ul class="related">
+      <li><a href="bewijzen-dat-bestand-bestond.html"><span class="lbl">TIJD</span><b>Hoe bewijst u dat een bestand op een bepaald moment bestond?</b></a></li>
+      <li><a href="document-niet-gewijzigd-controleren.html"><span class="lbl">DOCUMENTEN</span><b>Hoe controleert u dat een document niet gewijzigd werd?</b></a></li>
+      <li><a href="databank-bewijs-na-hack.html"><span class="lbl">DATABANKEN</span><b>Na een hack: is uw databank nog dezelfde?</b></a></li>
+      <li><a href="temperatuurlogger-bewijs.html"><span class="lbl">SENSOREN</span><b>Temperatuurmetingen als bewijs voor verzekeraar en audit</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="disp">Zo starten we: <span>uw eerste logboek vandaag, de eerste 100 registraties kosteloos.</span></h2>
+    <div class="final-under">
+      <p>Uw account maakt u in twee minuten, zonder betaalgegevens. Een bestuurder identificeert uw bedrijf één keer met de eID; dan maakt u uw eerste logboek in enkele minuten. Liever eerst praten? Plan 15 minuten met de oprichter.</p>
+      <div class="hero-actions">
+        <a class="xbtn red steel" href="https://app.vidimus.be/aanmelden"><span>Start kosteloos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="xbtn" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Plan 15 minuten</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="app-voet">
+  <span>VIDIMUS · SITE</span>
+  <span>© 2026 VO INITIATIVES BV — KBO BE 0805.309.143 — RIGASTRAAT 30, 2000 ANTWERPEN</span>
+  <a href="colofon.html">Colofon &amp; privacy</a>
+  <a href="voorwaarden.html">Voorwaarden</a> <a href="privacy.html">Privacy</a> <a href="beveiliging.html">Beveiliging</a>
+  <a href="scenarios.html">Scenario's</a>
+  <a href="cases.html">Cases</a>
+  <a href="vragen.html">Vragen</a>
+  <a href="verificatie.html">Verificatie</a>
+  <span class="sp"></span>
+  <span>Fictieve voorbeelden · geen klantreferenties</span>
+  <span class="taal" role="group" aria-label="Taal / Language"><b lang="nl" aria-current="true">NL</b><a href="../tamper-evident-records.html" hreflang="en" lang="en">EN</a></span>
+</footer>
+
+<script src="../script.js?v=20261028b" defer></script>
+<script src="../taal.js?v=20261116a" defer></script>
+</body>
+</html>

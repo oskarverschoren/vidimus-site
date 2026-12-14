@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2F3F6">
+<title>How to verify that a document was not altered | Vidimus</title>
+<meta name="description" content="Check whether a PDF, contract, report or photo is still the version that was recorded: compare the SHA-256 fingerprint, then check the signature and the external timestamp. Step by step, in your browser or with a script.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="favicon-192.png?v=3" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261008b">
+<link rel="stylesheet" href="inner.css">
+<link rel="stylesheet" href="product.css?v=20261028a">
+<link rel="stylesheet" href="menu.css?v=20261102a">
+<link rel="stylesheet" href="antwoord.css?v=20261029a">
+<link rel="stylesheet" href="taal.css?v=20261116a">
+
+<link rel="canonical" href="https://vidimus.be/verify-document-not-altered.html">
+<!-- seo:hreflang -->
+<link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/document-niet-gewijzigd-controleren.html">
+<link rel="alternate" hreflang="en" href="https://vidimus.be/verify-document-not-altered.html">
+<link rel="alternate" hreflang="x-default" href="https://vidimus.be/verify-document-not-altered.html">
+<!-- /seo:hreflang -->
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vidimus"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How to verify that a document was not altered | Vidimus"><meta property="og:description" content="Check whether a PDF, contract, report or photo is still the version that was recorded: compare the SHA-256 fingerprint, then check the signature and the external timestamp. Step by step, in your browser or with a script."><meta property="og:url" content="https://vidimus.be/verify-document-not-altered.html"><meta property="og:image" content="https://vidimus.be/assets/og/reg-databank.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vidimus.be/assets/og/reg-databank.jpg">
+<!-- seo:faq -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://vidimus.be/verify-document-not-altered.html#faq",
+ "url": "https://vidimus.be/verify-document-not-altered.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@id": "https://vidimus.be/#organization"
+ },
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Can I check a document without uploading it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The hash lab computes the fingerprint in your own browser; the document does not leave your computer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does a document that looks identical give a different fingerprint?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The fingerprint covers every byte, including metadata. Opening and saving again, printing to PDF or scanning changes bytes, so the fingerprint changes. Always compare the original file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is this different from a signature in a PDF reader?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A PDF signature shows who signed that PDF. Vidimus fixes any file type with a fingerprint, a signature and an external timestamp, and you check it outside the program that made it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I check it without Vidimus?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every record has an evidence bundle with the content, the certificates, the timestamp files and verify_bundle.py. You can also check it with DSS, the European Commission's software."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Checking is open to anyone. Recording: the first 100 records a month are at no cost, after that you pay per record, with no subscription."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://vidimus.be/verify-document-not-altered.html#article",
+ "headline": "How do you verify that a document was not altered?",
+ "url": "https://vidimus.be/verify-document-not-altered.html",
+ "inLanguage": "en",
+ "dateModified": "2026-12-14",
+ "author": {
+  "@type": "Person",
+  "name": "Oskar Verschoren"
+ },
+ "publisher": {
+  "@id": "https://vidimus.be/#organization"
+ },
+ "about": [
+  "document verification",
+  "SHA-256",
+  "Ed25519",
+  "ML-DSA-65",
+  "RFC 3161",
+  "OpenTimestamps"
+ ]
+}
+</script>
+<!-- /seo:faq -->
+</head>
+<body>
+<!-- 14/12/2026 · antwoordpagina 'document niet gewijzigd controleren' (branch seo-5, marketingchat). Alleen wat vandaag live is. -->
+<div class="ambient" aria-hidden="true"></div>
+
+<svg class="sr-sprite" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mark" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="6" fill="#0B0F17"/><path d="M9.5 16.5l3.5 3.5 7-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><rect x="22.2" y="17.3" width="3.4" height="3.4" rx=".5" fill="#1E4FD8"/></symbol>
+</defs></svg>
+
+<header class="site">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Vidimus</span></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <div class="nav-prod">
+      <button class="nav-prod-knop" type="button" aria-expanded="false" aria-controls="nav-producten">Products<svg class="nav-pijl" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mega" id="nav-producten" hidden>
+        <ul class="mega-lijst">
+          <li><a class="mega-item" href="app.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="mega-tekst"><b>Vidimus App</b><span>Deliveries, damage and handovers on the spot, signed by both parties.</span></span></a></li>
+          <li><a class="mega-item" href="sensor.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="8.5" width="14" height="12" rx="2.5"/><path d="M12 8.5V3.5"/><path d="M9 15.5v1.5M12 13v4M15 14v3"/></svg></span><span class="mega-tekst"><b>Vidimus Sensor</b><span>Loggers, meters and weighbridges send measurements; each measurement is anchored separately.</span></span></a></li>
+          <li><a class="mega-item" href="data.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="mega-tekst"><b>Vidimus Data</b><span>Snapshots of databases and folders, and web pages as they were online.</span></span></a></li>
+          <li><a class="mega-item" href="product-passport.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 8h3v3H8zM13 8h3v3h-3zM8 13h3v3H8zM13.5 13.5h2v2h-2z"/></svg></span><span class="mega-tekst"><b>Vidimus Product Passport</b><span>A code with a QR label per object and a line of handovers, signed by holder and recipient.</span></span></a></li>
+          <li class="mega-breed"><a class="mega-item" href="private.html"><span class="mega-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4v-1.4M12 17v-1.4M8.4 12H7M17 12h-1.4"/></svg></span><span class="mega-tekst"><b>Vidimus Private <em class="mega-wacht">On request</em></b><span>A dedicated environment for one organisation: its own keys, its own address, timestamps and anchors from outside.</span></span></a></li>
+        </ul>
+        <div class="mega-zij">
+          <a class="mega-soft" href="partners.html"><em>Vidimus for software</em><b>Are you building a TMS, WMS or ERP?</b><span>Deliver proof in your own product through the partner API: referral, reseller or integrator.</span><i>Become a partner<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></i></a>
+          <a class="mega-alle" href="index.html#producten">All products side by side<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="legal.html">Legal</a>
+  </nav>
+  <div class="top-cta">
+    <a class="top-help" href="help.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Explainer videos</a>
+    <a class="top-taal" href="nl/document-niet-gewijzigd-controleren.html" hreflang="nl-BE" lang="nl" aria-label="Nederlandse versie van deze pagina">NL</a>
+    <a class="top-login" href="https://app.vidimus.be/login">Log in</a>
+    <a class="top-start" href="https://app.vidimus.be/aanmelden">Start at no cost</a>
+  </div>
+</header>
+
+<main>
+<section class="page-hero" aria-labelledby="vraag-h">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">VIDIMUS</a><i>/</i><a href="questions.html">QUESTIONS</a><i>/</i><span class="lbl aw-hier">VERIFY A DOCUMENT</span></p>
+    <h1 class="disp aw-vraag" id="vraag-h">How do you verify that a document was not altered?</h1>
+    <p class="aw-kort" id="kort-antwoord"><span class="aw-label">Short answer</span>Compare the document's fingerprint with the one that was recorded. Compute the SHA-256 fingerprint of the document you have: if it matches the fingerprint in the record, it is the same document, to the last byte. Then check that the record's signature and its external timestamp are valid. <b>You can do all of it yourself, in your browser or with a script, without asking the party that kept it.</b></p>
+    <p class="aw-datum">Updated 14 December 2026 · Oskar Verschoren, Vidimus (VO Initiatives BV, Antwerp)</p>
+    <div class="hero-actions">
+      <a class="xbtn red steel" href="https://app.vidimus.be/aanmelden"><span>Start at no cost</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="xbtn" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Book 15 minutes</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s1-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">01 / STEP BY STEP</span>
+      <h2 class="disp" id="s1-h">Three checks<span class="aw-punt">.</span></h2>
+    </div>
+    <ol class="aw-stappen rv">
+      <li><h3>Recompute the fingerprint<small>sha-256</small></h3><p>Compute the SHA-256 of the document you have, in the hash lab or with shasum -a 256 on your own computer. Compare it with the fingerprint in the record. One character different means a different document.</p></li>
+      <li><h3>Check the signature<small>ed25519 · ml-dsa-65</small></h3><p>The record&#x27;s fingerprint is signed with Ed25519 and, alongside it, with ML-DSA-65. A valid signature means the fingerprint was not swapped afterwards.</p></li>
+      <li><h3>Check the time<small>rfc 3161 · opentimestamps</small></h3><p>The external timestamp shows when the record&#x27;s group was fixed; the Bitcoin anchor via OpenTimestamps confirms it independently. verify_bundle.py runs the checks and tells you which step needs an extra tool.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s2-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02 / TRY IT</span>
+      <h2 class="disp" id="s2-h">Watch a check fail<span class="aw-punt">.</span></h2>
+    </div>
+    <p class="aw-tekst">Open the public demo record and look at its fingerprint, signatures and timestamp. Then change a number in the signed consignment note on the homepage and watch the fingerprint, both signatures and the timestamp stop matching, live in your own browser.</p>
+    <div class="hero-actions">
+      <a class="xbtn red steel" href="index.html#demo"><span>Try to forge it</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="xbtn" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open the demo record</span></a>
+      <a class="xbtn" href="https://app.vidimus.be/controleer/lab"><span>Open the hash lab</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s3-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03 / RESULTS</span>
+      <h2 class="disp" id="s3-h">What the result means<span class="aw-punt">.</span></h2>
+    </div>
+    <div class="aw-tabel-wrap rv">
+      <table class="aw-tabel">
+        <caption>What the result means</caption>
+        <thead><tr><th scope="col">result</th><th scope="col">what it means</th><th scope="col">what to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="verify-it-yourself.html">Everything matches</a></th><td>the same document as recorded, unchanged since that moment</td><td>keep the evidence bundle with the document</td></tr>
+          <tr><th scope="row">The fingerprint differs</th><td>this is not the recorded version; even opening and saving again changes the fingerprint</td><td>compare with the original that was recorded</td></tr>
+          <tr><th scope="row">A signature does not check out</th><td>the fingerprint or the record was changed after signing</td><td>do not rely on it; run verify_bundle.py on the bundle</td></tr>
+          <tr><th scope="row">No record found</th><td>this document was never recorded, or in a different form</td><td>the proof says nothing about it</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s4-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04 / LIMITS</span>
+      <h2 class="disp" id="s4-h">What it does not prove<span class="aw-punt">.</span></h2>
+    </div>
+    <ul class="todo rv">
+      <li><span><b>That the document is correct.</b> A wrong figure in a recorded document stays wrong. The proof shows that the document did not change since it was recorded.</span></li>
+      <li><span><b>A copy in another format.</b> A scan, a print or a new PDF export has a different fingerprint, even when it looks identical. Compare the original file.</span></li>
+      <li><span><b>Documents that were never recorded.</b> Only what was recorded can be checked.</span></li>
+      <li><span><b>Who is right.</b> Between businesses, the court weighs all the evidence (Art. 8.11 of the Belgian Civil Code). Not legal advice.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="s5-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">05 / QUESTIONS</span>
+      <h2 class="disp" id="s5-h">Frequently asked questions<span class="aw-punt">.</span></h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Can I check a document without uploading it?</summary><p class="a">Yes. The hash lab computes the fingerprint in your own browser; the document does not leave your computer.</p></details>
+      <details><summary>Why does a document that looks identical give a different fingerprint?</summary><p class="a">The fingerprint covers every byte, including metadata. Opening and saving again, printing to PDF or scanning changes bytes, so the fingerprint changes. Always compare the original file.</p></details>
+      <details><summary>How is this different from a signature in a PDF reader?</summary><p class="a">A PDF signature shows who signed that PDF. Vidimus fixes any file type with a fingerprint, a signature and an external timestamp, and you check it outside the program that made it.</p></details>
+      <details><summary>Can I check it without Vidimus?</summary><p class="a">Yes. Every record has an evidence bundle with the content, the certificates, the timestamp files and verify_bundle.py. You can also check it with DSS, the European Commission&#x27;s software.</p></details>
+      <details><summary>What does it cost?</summary><p class="a">Checking is open to anyone. Recording: the first 100 records a month are at no cost, after that you pay per record, with no subscription.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="aw-blok" aria-labelledby="verder-h">
+  <div class="wrap">
+    <h2 id="verder-h" class="disp aw-klein">Read more<span class="aw-punt">.</span></h2>
+    <ul class="related">
+      <li><a href="verify-it-yourself.html"><span class="lbl">VERIFICATION</span><b>Check it yourself, for experts</b></a></li>
+      <li><a href="cryptographic-proof.html"><span class="lbl">BASICS</span><b>What is cryptographic proof, and what does it not show?</b></a></li>
+      <li><a href="how-it-works.html"><span class="lbl">HOW IT WORKS</span><b>From record to proof, in seven steps</b></a></li>
+      <li><a href="pricing.html"><span class="lbl">PRICING</span><b>Start at no cost, pay per use</b></a></li>
+    </ul>
+    <h2 id="meer-h" class="disp aw-klein">More questions and answers<span class="aw-punt">.</span></h2>
+    <ul class="related">
+      <li><a href="prove-file-existed.html"><span class="lbl">TIME</span><b>How do you prove a file existed at a certain time?</b></a></li>
+      <li><a href="tamper-evident-records.html"><span class="lbl">RECORDS</span><b>How do you keep tamper-evident records that anyone can check?</b></a></li>
+      <li><a href="photo-proof-not-edited.html"><span class="lbl">PHOTOS</span><b>How do you prove a photo was not edited?</b></a></li>
+      <li><a href="disputed-delivery-cmr.html"><span class="lbl">DELIVERIES</span><b>A disputed delivery: what can you show?</b></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2 class="disp">How we start: <span>your first logbook today, the first 100 records at no cost.</span></h2>
+    <div class="final-under">
+      <p>You create your account in two minutes. No payment details needed. A director identifies your company once with the Belgian eID; then you create your first logbook in a few minutes. Would you rather talk first? Book 15 minutes with the founder.</p>
+      <div class="hero-actions">
+        <a class="xbtn red steel" href="https://app.vidimus.be/aanmelden"><span>Start at no cost</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="xbtn" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Book 15 minutes</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="app-voet">
+  <span>© 2026 VO Initiatives BV · Rigastraat 30, 2000 Antwerp, Belgium · BE 0805.309.143</span>
+  <a href="technology.html">Technology</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="security.html">Security</a>
+  <a href="verify-it-yourself.html">Verify it yourself</a>
+  <a href="partners.html">Partners</a>
+  <a href="cases.html">Cases</a>
+  <a href="scenarios.html">Scenarios</a>
+  <a href="legal.html">Legal</a>
+  <a href="help.html">Explainer videos</a>
+  <a href="questions.html">Questions</a>
+  <a href="for-ai-agents.html">For AI agents</a>
+  <a href="terms.html">Terms</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="colophon.html">Colophon</a>
+  <span class="winkels voet"><a href="https://apps.apple.com/be/app/vidimus/id6807447618" rel="noopener noreferrer"><img src="assets/badges/app-store-nl.svg" width="120" height="40" alt="Download on the App Store" loading="lazy"></a><a href="https://play.google.com/store/apps/details?id=be.vidimus.app" rel="noopener noreferrer"><img src="assets/badges/google-play-nl.png" width="134" height="52" alt="Get it on Google Play" loading="lazy"></a></span>
+  <span class="sp"></span>
+  <span>Fictional examples · no customer references</span>
+  <a href="mailto:oskar@vo-initiatives.com">oskar@vo-initiatives.com</a>
+  <a href="tel:+32466474115">+32 466 47 41 15</a>
+  <a href="https://www.linkedin.com/company/vidimus-be/" rel="noopener noreferrer">LinkedIn</a>
+  <nav class="voet-toep" aria-labelledby="voet-toep-h"><span id="voet-toep-h">Use cases</span>
+    <a href="disputed-delivery-cmr.html">Transport and logistics</a>
+    <a href="disputed-inspection-report.html">Real estate and rentals</a>
+    <a href="proving-extra-work.html">Construction and renovation</a>
+    <a href="equipment-handover-damage.html">Equipment rental</a>
+    <a href="record-a-web-page.html">Recording web pages</a>
+    <a href="after-a-breach.html">IT and databases</a>
+    <a href="cases.html">Cold chain and care</a>
+    <a href="comparison-proofsnap-truescreen.html">Comparison with ProofSnap and TrueScreen</a>
+  </nav>
+  <span class="taal" role="group" aria-label="Language / Taal"><a href="nl/document-niet-gewijzigd-controleren.html" hreflang="nl-BE" lang="nl">NL</a><b lang="en" aria-current="true">EN</b></span>
+</footer>
+
+<script src="script.js?v=20261028b" defer></script>
+<script src="taal.js?v=20261116a" defer></script>
+</body>
+</html>
