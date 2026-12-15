@@ -132,14 +132,6 @@
   },
   {
    "@type": "Question",
-   "name": "Is een vingerafdruk hetzelfde als versleuteling?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Nee. SHA-256 maakt van de inhoud een vingerafdruk van 64 tekens die bij precies die inhoud hoort: wie de inhoud heeft, rekent ze na, en één teken anders geeft een andere vingerafdruk. Versleuteling is iets anders: uw documenten en foto's staan versleuteld met AES-256-GCM, met een eigen sleutel per document."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "Wat als Vidimus stopt?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -160,14 +152,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Nee. Uw TMS, WMS of ERP blijft de bron. Vidimus legt de registraties die ertoe doen vast en verankert ze, via de app of een koppeling met de API. Die koppeling bouwt uw leverancier of uw eigen IT, met een eigen sleutel per systeem."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Wat telt als één registratie?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Eén vastgelegd moment: een levering, foto, inspectie of document. Tien foto's van dezelfde levering, met de handtekening erbij, zijn samen één registratie. Metingen van een sensor tellen niet apart."
    }
   }
  ]
@@ -236,7 +220,9 @@
 
 <!-- ══ 29/10/2026 · homepage als hub (strategie/marketing/hetzner-studie-2026-10-29.md §7 en §8): één bewijslaag, vier productlijnen
      en Voor software. Ritme: donker (held) · licht (producten) · donker (bewijs) · licht (kijk zelf, Europese controle) · donker
-     (beveiliging) · licht (voorbeelden, prijs, software, vragen). Eigen 3D: vidimus-redesign/illustraties/{hub,bewijsketen,kluis,controle}. ══ -->
+     (beveiliging) · licht (voorbeelden, prijs, software, vragen). Eigen 3D: vidimus-redesign/illustraties/{hub,bewijsketen,kluis,controle}.
+     15/12/2026: rustiger, van 12 naar 9 secties: geen herhaling, 'Kijk zelf' + 'Europese controle' samen, voorbeelden en
+     'Voor software' van de homepage (staan in menu en voet). ══ -->
 
 <!-- 1 · HELD: de hub, één zin, twee knoppen, en een echte controle als bewijsbalk -->
 <section class="hb-held" aria-labelledby="hero-h">
@@ -261,11 +247,7 @@
         <a class="xbtn red" href="https://app.vidimus.be/verbind"><span>Verbind uw AI</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="xbtn hb-ghost" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Plan 15 minuten</span></a>
       </div>
-      <ul class="hb-specs" aria-label="De techniek achter elke registratie">
-        <li>SHA-256</li><li>Ed25519</li><li>ML-DSA</li><li>ML-KEM</li><li>RFC 3161</li><li>eIDAS per groep</li><li>Bitcoin</li><li>EU</li>
-      </ul>
-      <p class="hb-micro">Verbind Claude, ChatGPT of een andere AI en zeg “Start de integratie met Vidimus.” Uw AI stelt voor wat vast te leggen en wacht op uw ja. De eerste 100 registraties per maand kosteloos. <a href="https://app.vidimus.be/aanmelden">Of start zonder AI</a> · <a href="#demo">vervals zelf een vrachtbrief</a></p>
-      <div class="hb-winkels"><span>Op de werkvloer met de app</span><a href="https://apps.apple.com/be/app/vidimus/id6807447618" rel="noopener noreferrer"><img src="../assets/badges/app-store-nl.svg" width="120" height="40" alt="Download in de App Store"></a><a href="https://play.google.com/store/apps/details?id=be.vidimus.app" rel="noopener noreferrer"><img src="../assets/badges/google-play-nl.png" width="134" height="52" alt="Ontdek het op Google Play"></a></div>
+      <p class="hb-micro">Werkt met Claude, ChatGPT en andere AI’s: uw AI stelt voor wat vast te leggen en wacht op uw ja. <a href="https://app.vidimus.be/aanmelden">Of start zonder AI</a></p>
     </div>
   </div>
   <div class="hb-wrap hb-balk-wrap">
@@ -377,22 +359,6 @@
         <p class="pl-voet"><span><b>10 objecten</b> per jaar kosteloos · ontvangen altijd kosteloos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></p>
       </li>
     </ul>
-    <a class="hb-prive" href="prive.html">
-      <span class="hb-prive-tekst">
-        <em>Vidimus Privé <span class="pr-opbouw">Op aanvraag</span></em>
-        <b>Een eigen omgeving voor wie niet op een gedeeld platform kan of wil; tijdstempels en ankers komen van buiten.</b>
-        <i>Bekijk Vidimus Privé<svg aria-hidden="true"><use href="#i-arrow"/></svg></i>
-      </span>
-      <span class="hb-prive-beeld"><img src="../assets/illustratie/prive-900.webp" srcset="../assets/illustratie/prive-900.webp 900w, ../assets/illustratie/prive-1800.webp 1800w" sizes="(max-width: 720px) 92vw, 400px" width="900" height="763" alt="" loading="lazy" decoding="async"></span>
-    </a>
-    <a class="pl-soft hb-soft" href="partners.html"><em>Vidimus voor software</em><b>Bouwt u een TMS, WMS of ERP?</b><span>Lever bewijs in uw eigen product via de partner-API: referral, reseller of integrator.</span><i>Partner worden<svg aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-    <h3 class="hb-inbegrepen-kop" id="inbegrepen-h">Bij elke registratie inbegrepen, in elke lijn</h3>
-    <ul class="hb-inbegrepen" aria-labelledby="inbegrepen-h">
-      <li><svg aria-hidden="true"><use href="#i-scherm"/></svg><b>Publieke controlepagina</b><span>voor uw tegenpartij, zonder account</span></li>
-      <li><svg aria-hidden="true"><use href="#i-zip"/></svg><b>Bewijsbundel</b><span>een zip met inhoud, handtekeningen en tijdstempels</span></li>
-      <li><svg aria-hidden="true"><use href="#i-code"/></svg><b>Na te rekenen zonder Vidimus</b><span>met verify_bundle.py, openssl of EU DSS</span></li>
-      <li><svg aria-hidden="true"><use href="#i-server"/></svg><b>Servers in de EU</b><span>Hetzner, Neurenberg, versleuteld per organisatie</span></li>
-    </ul>
   </div>
 </section>
 
@@ -418,7 +384,7 @@
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-sleutel"/></svg></span>
         <span class="hb-stap-nr">02 · handtekening</span>
         <h3>Ed25519 <small>+ ML-DSA</small></h3>
-        <p>Getekend met de sleutel van het toestel of van uw systeem. Tekent de ontvanger mee, dan met een eigen sleutel op een eigen telefoon. Vidimus zet er een post-kwantum handtekening naast (ML-DSA, FIPS 204) die de vingerafdruk, wie tekende en die handtekening aan elkaar bindt.</p>
+        <p>Getekend met de sleutel van het toestel of van uw systeem; een ontvanger tekent mee met een eigen sleutel. Vidimus zet er een post-kwantum handtekening naast (ML-DSA, FIPS 204).</p>
         <code>sleutel per toestel · + ML-DSA, post-kwantum</code>
       </li>
       <li class="hb-stap">
@@ -440,70 +406,26 @@
   </div>
 </section>
 
-<!-- 4 · KIJK ZELF: de echte controlepagina en drie manieren om na te kijken (de vervals-demo staat sinds 15-12 hoger) -->
-<section class="hb-sec hb-licht" id="kijk" aria-labelledby="kijk-h">
-  <div class="hb-wrap">
-    <header class="hb-kop">
-      <h2 id="kijk-h">Kijk zelf<b class="dot">.</b> <span class="thin">Zonder account.</span></h2>
-      <p class="hb-sub">Elke registratie heeft een publieke controlepagina. Deze is echt: een demoregistratie van Vidimus zelf, een levering van 18 paletten diepvries.</p>
-    </header>
-    <div class="hb-kijk">
-      <figure class="hb-v">
-        <div class="hb-v-balk" aria-hidden="true"><span class="hb-v-dots"><i></i><i></i><i></i></span><span class="hb-v-url">app.vidimus.be/v/reg_18838643120d</span></div>
-        <div class="hb-v-in">
-          <p class="hb-v-st"><i class="hb-dot" aria-hidden="true"></i>ongewijzigd</p>
-          <p class="hb-v-tel">9 van 9 controles stemmen overeen</p>
-          <ul class="hb-v-rijen">
-            <li><b>Inhoud</b><span>sha-256 · vingerafdruk</span><em>stemt overeen</em></li>
-            <li><b>In de verankerde groep</b><span>Merkle-pad naar de wortel</span><em>stemt overeen</em></li>
-            <li><b>Handtekening bron</b><span>Ed25519 · systeemsleutel</span><em>stemt overeen</em></li>
-            <li><b>Handtekening Vidimus</b><span>Ed25519 · op de bundel</span><em>stemt overeen</em></li>
-            <li><b>Grootboek</b><span>hash-keten · record 105</span><em>stemt overeen</em></li>
-            <li><b>Tijdstempel</b><span>Sectigo · RFC 3161 · 17:38:38 (UTC+2)</span><em>stemt overeen</em></li>
-            <li><b>Gekwalificeerde tijdstempel</b><span>GLOBALTRUST · eIDAS · 17:38:56 (UTC+2)</span><em>stemt overeen</em></li>
-            <li><b>Bitcoin</b><span>OpenTimestamps · in een blok</span><em>stemt overeen</em></li>
-          </ul>
-        </div>
-        <figcaption>Deze demoregistratie is van Vidimus zelf; het gekwalificeerde stempel werd hier met de hand aangevraagd. Voor klantorganisaties volgt het per groep, doorgaans binnen zes uur.</figcaption>
-      </figure>
-      <div class="hb-drie">
-        <h3>Drie manieren om na te kijken</h3>
-        <ol>
-          <li><b>In de browser</b><span>De controlepagina rekent het na. Geen account, geen app.</span><code>app.vidimus.be/v/{registratie}</code></li>
-          <li><b>Met de bewijsbundel</b><span>Een zip met inhoud, handtekeningen, Merkle-pad en tijdstempels, plus een klein script.</span><code>python3 verify_bundle.py bundel.zip</code></li>
-          <li><b>Met EU DSS</b><span>De software van de Europese Commissie leest het Evidence Record.</span><code>bewijs.ers · PASSED</code></li>
-        </ol>
-        <div class="hb-acties">
-          <a class="xbtn red" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open de controlepagina</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="hb-link" href="verificatie.html">Zelf narekenen, stap voor stap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- 5 · EUROPESE CONTROLE: GLOBALTRUST per groep, EU DSS PASSED, afgebakend zoals in /techniek -->
-<section class="hb-sec hb-licht hb-eu" id="europees" aria-labelledby="eu-h">
+<!-- 4 · KIJK ZELF NA (15/12: 'Kijk zelf' en 'Europese controle' als één sectie) -->
+<section class="hb-sec hb-licht hb-eu" id="kijk" aria-labelledby="kijk-h">
   <div class="hb-wrap hb-eu-grid">
     <figure class="hb-eu-beeld">
       <img class="hb-eu-ill" src="../assets/illustratie/controle-1600.webp" srcset="../assets/illustratie/controle-1200.webp 1200w, ../assets/illustratie/controle-1600.webp 1600w, ../assets/illustratie/controle-2400.webp 2400w, ../assets/illustratie/controle-3200.webp 3200w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1000" alt="Drie mensen kijken met een groot vergrootglas een registratie na; erboven een vinkje, rechts een laptop met een vinkje en achteraan de kern met het anker" loading="lazy" decoding="async">
       <img class="hb-eu-dss" src="../assets/eu/dss-passed-kaart.webp" width="1600" height="570" alt="Uitkomst in DSS, de software van de Europese Commissie: Evidence Record bewijs.ers, indicatie PASSED, met als scope vingerafdruk-invoer.json" loading="lazy" decoding="async">
     </figure>
-    <div class="hb-eu-tekst">
-      <h2 id="eu-h">Europese controle<b class="dot">.</b> <span class="thin">Met de software van de Commissie.</span></h2>
-      <p class="hb-sub">Voor klantorganisaties krijgt elke groep registraties een gekwalificeerde tijdstempel van GLOBALTRUST (eIDAS); uw registratie is ermee verbonden via haar Merkle-pad. In DSS geeft het Evidence Record van onze demoregistratie PASSED.</p>
-      <dl class="hb-spec">
-        <div><dt>Tijdstempel</dt><dd>GLOBALTRUST · gekwalificeerd (eIDAS) · per groep, voor klantorganisaties</dd></div>
-        <div><dt>Vertrouwenslijst</dt><dd>status granted op de EU-lijst, gezet door de Oostenrijkse toezichthouder</dd></div>
-        <div><dt>EU DSS</dt><dd>Evidence Record (RFC 4998) · <span class="ok">PASSED</span></dd></div>
-        <div><dt>Zelf nagaan</dt><dd><a href="../assets/eu/demo/bewijs.ers" download="vidimus-demo-bewijs.ers"><svg aria-hidden="true"><use href="#i-down"/></svg>bewijs.ers</a> <a href="../assets/eu/demo/vingerafdruk-invoer.json" download="vidimus-demo-vingerafdruk-invoer.json"><svg aria-hidden="true"><use href="#i-down"/></svg>vingerafdruk-invoer.json</a></dd></div>
-      </dl>
-      <p class="hb-noot">Technische validatie, geen goedkeuring of certificering van Vidimus. De online DSS is een demo-omgeving van de Commissie.</p>
-      <div class="hb-links">
-        <a class="hb-link" href="verificatie.html#officieel">Zo doet u het stap voor stap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="juridisch.html">Wat het bewijst en wat niet<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="hb-eu-tekst hb-drie">
+      <h2 id="kijk-h">Kijk het zelf na<b class="dot">.</b> <span class="thin">Zonder account.</span></h2>
+      <p class="hb-sub">Iedereen kan een registratie nakijken, op drie manieren. De laatste twee werken zonder Vidimus.</p>
+      <ol>
+        <li><b>In de browser</b><span>De publieke controlepagina rekent de registratie na. Geen account, geen app.</span><code>app.vidimus.be/v/{registratie}</code></li>
+        <li><b>Met de bewijsbundel</b><span>Een zip met inhoud, handtekeningen en tijdstempels, plus een klein opensourcescript.</span><code>python3 verify_bundle.py bundel.zip</code></li>
+        <li><b>Met EU DSS</b><span>De software van de Europese Commissie leest het Evidence Record van de gekwalificeerde tijdstempel (GLOBALTRUST, eIDAS).</span><code>bewijs.ers · PASSED</code></li>
+      </ol>
+      <div class="hb-acties">
+        <a class="xbtn red" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open een echte controlepagina</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hb-link" href="verificatie.html">Stap voor stap<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <p class="hb-noot">Technische validatie, geen goedkeuring of certificering van Vidimus. De online DSS is een demo-omgeving van de Commissie.</p>
     </div>
   </div>
 </section>
@@ -522,62 +444,9 @@
       <div><dt>AES-256-GCM</dt><dd><b>Versleuteld per document</b>Elk document en elke foto met een eigen sleutel, gewikkeld onder de sleutel van uw organisatie.</dd></div>
       <div><dt>WORM · Object Lock</dt><dd><b>Compliance-modus</b>Tijdens de bewaartermijn laat de opslag geen wissen of overschrijven toe, ook niet op verzoek van Vidimus.</dd></div>
       <div><dt>EU · Neurenberg</dt><dd><b>Servers bij Hetzner</b>Inhoud blijft in de EU. Naar de tijdstempeldiensten gaan alleen vingerafdrukken.</dd></div>
-      <div><dt>Vertrouwelijk</dt><dd><b>Alleen u hebt de sleutel</b>In een vertrouwelijk logboek versleutelt het toestel alles vóór het verzenden.</dd></div>
-      <div><dt>Toegang</dt><dd><b>Tweestapsverificatie</b>Sessies van twaalf uur en een eigen sleutel per systeem, op elk moment in te trekken.</dd></div>
-      <div><dt>Back-up</dt><dd><b>Elke nacht, dertig dagen</b>Versleuteld naar opslag met Object Lock. Het herstel testen we elk kwartaal.</dd></div>
-      <div><dt>Post-kwantum · ML-DSA</dt><dd><b>Twee handtekeningen per registratie</b>Naast Ed25519 een ML-DSA-65-handtekening (FIPS 204), ook op de oudere registraties.</dd></div>
       <div><dt>NIS2 · CCB</dt><dd><b>Geregistreerd als belangrijke entiteit</b>Bij het Centrum voor Cybersecurity België. Een significant incident melden we binnen 24 uur.</dd></div>
     </dl>
     <a class="hb-link licht" href="beveiliging.html">Alles over beveiliging en uw gegevens<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
-</section>
-
-<!-- 7 · VOORBEELDEN: zes registraties, compacte rijen; elke rij linkt naar haar toepassing -->
-<section class="hb-sec hb-licht" id="voorbeelden" aria-labelledby="vb-h">
-  <div class="hb-wrap">
-    <header class="hb-kop">
-      <h2 id="vb-h">Eén bewijs voor alles <span class="thin">wat u registreert</span><b class="dot">.</b></h2>
-      <p class="hb-sub">Een levering of een webpagina: voor Vidimus is het een registratie, met dezelfde vastlegging en dezelfde controle. Zes voorbeelden.</p>
-    </header>
-    <ul class="hb-vb">
-      <li><a href="aflevering-betwist-cmr.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-box"/></svg></span><span class="hb-vb-soort">Levering</span><b>26 paletten, getekend door chauffeur en ontvanger.</b><span class="hb-vb-voet"><code>9e41…a7c3</code><em>ongewijzigd</em></span></a></li>
-      <li><a href="afgiftestaat-schade.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-camera"/></svg></span><span class="hb-vb-soort">Schadefoto</span><b>De deuk, gefotografeerd bij de terugname, met plaats en tijd.</b><span class="hb-vb-voet"><code>4b8e…0d17</code><em>ongewijzigd</em></span></a></li>
-      <li><a href="meerwerk-bewijzen.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-doc"/></svg></span><span class="hb-vb-soort">Document</span><b>Een ondertekend document, precies zoals het die dag was.</b><span class="hb-vb-voet"><code>c2d9…5a10</code><em>ongewijzigd</em></span></a></li>
-      <li><a href="webpagina-vastleggen.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-web"/></svg></span><span class="hb-vb-soort">Webpagina</span><b>Voorwaarden en prijs zoals ze om 14:02 (UTC+2) online stonden.</b><span class="hb-vb-voet"><code>7f3a…e04b</code><em>ongewijzigd</em></span></a></li>
-      <li><a href="koelketen-registratie.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-meter"/></svg></span><span class="hb-vb-soort">Meting</span><b>De temperatuur in de koelcel, zoals de sensor ze doorstuurde.</b><span class="hb-vb-voet"><code>2c7f…e01a</code><em>ongewijzigd</em></span></a></li>
-      <li><a href="hoe-het-werkt.html#databank"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-db"/></svg></span><span class="hb-vb-soort">Databank</span><b>De stand van uw ordertabel om middernacht, als vingerafdruk.</b><span class="hb-vb-voet"><code>5d2c…9a41</code><em>ongewijzigd</em></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 9a · VOOR SOFTWARE: partner-API, OpenAPI en de gehoste MCP-server, alleen wat live is -->
-<section class="hb-sec hb-licht" id="software" aria-labelledby="sw-h">
-  <div class="hb-wrap hb-sw">
-    <div class="hb-sw-tekst">
-      <h2 id="sw-h">Voor software<b class="dot">,</b> <span class="thin">en voor agents.</span></h2>
-      <p class="hb-sub">Bouwt u een TMS, WMS of ERP? Lever bewijs in uw eigen product via de partner-API. Elk systeem krijgt een eigen sleutel, op elk moment in te trekken.</p>
-      <ul class="hb-sw-feiten">
-        <li><code>REST · JSON</code><span>OpenAPI op app.vidimus.be/openapi.json</span></li>
-        <li><code>MCP</code><span>een gehoste MCP-server op app.vidimus.be/mcp, met de sleutel van uw systeem</span></li>
-        <li><code>/verify</code><span>publieke controle van een registratie, zonder sleutel</span></li>
-      </ul>
-      <div class="hb-links">
-        <a class="hb-link" href="partners.html">Partner worden<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="https://app.vidimus.be/docs">API-referentie<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="voor-ai.html">Voor AI-agents<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <figure class="hb-code">
-      <figcaption>Een registratie nakijken, zonder sleutel</figcaption>
-<pre><code><span class="p">$</span> curl https://app.vidimus.be/verify/reg_18838643120d
-
-<span class="k">"checks"</span>: {
-  <span class="k">"hash"</span>: <span class="t">true</span>,       <span class="k">"merkle"</span>: <span class="t">true</span>,
-  <span class="k">"signature"</span>: <span class="t">true</span>,  <span class="k">"platform_signature"</span>: <span class="t">true</span>,
-  <span class="k">"ledger"</span>: <span class="t">true</span>,     <span class="k">"tsa"</span>: <span class="t">true</span>,
-  <span class="k">"qualified_tsa"</span>: <span class="t">true</span>,  <span class="k">"bitcoin"</span>: <span class="t">true</span>
-}</code></pre>
-    </figure>
   </div>
 </section>
 
@@ -591,11 +460,9 @@
     </header>
     <div class="vragen">
       <details><summary>Aanvaardt een rechter dit?</summary><p>De rechter weegt elk bewijs vrij. Uw registratie is via hashberekeningen die u zelf kunt narekenen (Merkle-pad, Evidence Record) verbonden met de wortel van haar groep. Bevat die groep registraties van een klantorganisatie, dan staat op die wortel een gekwalificeerde tijdstempel van GLOBALTRUST. Voor die tijdstempel geldt in de hele EU het vermoeden dat datum en tijd juist zijn (eIDAS, art. 41.2); de registratie bestond dus uiterlijk op dat tijdstip. Of het vermoeden ook voor deze registratie geldt, beoordeelt de rechter. Vidimus toont wat er vastlag; wie gelijk heeft, beslist de rechter.</p></details>
-      <details><summary>Is een vingerafdruk hetzelfde als versleuteling?</summary><p>Nee. SHA-256 maakt van de inhoud een vingerafdruk van 64 tekens die bij precies die inhoud hoort: wie de inhoud heeft, rekent ze na, en één teken anders geeft een andere vingerafdruk. Versleuteling is iets anders: uw documenten en foto's staan versleuteld met AES-256-GCM, met een eigen sleutel per document.</p></details>
       <details><summary>Wat als Vidimus stopt?</summary><p>Stopt Vidimus vrijwillig, dan melden we dat minstens negentig dagen vooraf en kunt u in die periode alles meenemen; bij faillissement beslist de curator. Uw bundels blijven narekenbaar: elke bewijsbundel controleert u zonder Vidimus, met een klein script of met de software van de Europese Commissie.</p></details>
       <details><summary>Kan Vidimus mijn gegevens lezen?</summary><p>In een gewoon logboek staat alles versleuteld op servers in de EU, met een eigen sleutel per organisatie. Onze server opent uw inhoud alleen wanneer de dienst dat nodig heeft, zoals tonen, zoeken of een bewijsbundel maken, en elke opening staat in uw inzagen. Wilt u dat Vidimus ook technisch niets kan lezen? Kies een vertrouwelijk logboek: de telefoon of uw systeem versleutelt alles vóór het verzenden en alleen u hebt de sleutel. Dan ziet Vidimus de vingerafdruk en een korte envelop (soort, referentie, bron en tijdstip), niet de inhoud. Installeren hoeft u niets, u bewaart één herstelbestand.</p></details>
       <details><summary>Moet ik mijn software vervangen?</summary><p>Nee. Uw TMS, WMS of ERP blijft de bron. Vidimus legt de registraties die ertoe doen vast en verankert ze, via de app of een koppeling met de API. Die koppeling bouwt uw leverancier of uw eigen IT, met een eigen sleutel per systeem.</p></details>
-      <details><summary>Wat telt als één registratie?</summary><p>Eén vastgelegd moment: een levering, foto, inspectie of document. Tien foto's van dezelfde levering, met de handtekening erbij, zijn samen één registratie. Metingen van een sensor tellen niet apart.</p></details>
     </div>
   </div>
 </section>
@@ -608,7 +475,6 @@
       <img src="../assets/oskar.jpg" width="132" height="165" alt="Oskar Verschoren, oprichter van Vidimus" loading="lazy" decoding="async">
       <figure>
         <blockquote>"Wij tekenen met naam en gezicht voor wat we bouwen. <span>U belt niet met een supportdesk — u belt met wie het gebouwd heeft.</span>"</blockquote>
-        <p class="dc-note">En als wij er niet zijn? Uw bundels blijven narekenbaar: elke bundel is zonder Vidimus te controleren en back-ups gaan elke nacht versleuteld naar opslag met Object Lock. Antwoord binnen één werkdag is standaard; een SLA met gegarandeerde reactietijden kan bij jaarcontract.</p>
         <figcaption><b>Oskar Verschoren</b> · oprichter · VO Initiatives BV · Antwerpen<br>Elke start persoonlijk opgevolgd, van eerste koppeling tot eerste anker</figcaption>
       </figure>
       <div class="foundr-contact">
