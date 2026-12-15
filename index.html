@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="home-origineel.css?v=20261028a">
 <link rel="stylesheet" href="product.css?v=20261028a">
 <link rel="stylesheet" href="menu.css?v=20261102a">
-<link rel="stylesheet" href="hub.css?v=20261102a">
+<link rel="stylesheet" href="hub.css?v=20261215a">
 <link rel="stylesheet" href="held-motion.css?v=20261029a">
 <link rel="stylesheet" href="beeld-motion.css?v=20261102c">
 <link rel="stylesheet" href="taal.css?v=20261116a">
@@ -280,6 +280,62 @@
   </div>
 </section>
 
+<!-- 2 · PROBEER HET TE VERVALSEN (15-12, Oskar: hoger op de pagina, zoals in de korte versie besproken) -->
+<section class="hb-sec hb-licht hb-probeer" id="probeer" aria-labelledby="demo-h">
+  <div class="hb-wrap">
+    <div class="hb-demo" id="demo" role="region" aria-labelledby="demo-h">
+      <div class="hb-demo-kop">
+        <h3 id="demo-h">Try to forge it<b class="dot">.</b></h3>
+        <p>Change the number of pallets on this fictional consignment note and see what happens to the proof. Everything is computed live in your browser.</p>
+      </div>
+      <div class="demo-grid">
+      <div class="glass kaart" id="tamperDoc">
+        <div class="kop"><span class="lbl">CMR · AFL-2026-0913</span><span class="lbl">ORIGINAL · 04.09.2026</span></div>
+        <h3>Delivery — CMR</h3>
+        <p class="doc-sub">Kaai 913, Antwerp · signed by driver and recipient, each on their own device</p>
+        <dl class="kv" id="tamperFields" data-demo>
+          <dt>Sender</dt><dd contenteditable="true" spellcheck="false" data-f>Verhelst Transport BV</dd>
+          <dt>Recipient</dt><dd contenteditable="true" spellcheck="false" data-f>Nova Logistics NV</dd>
+          <dt>Packages</dt><dd contenteditable="true" spellcheck="false" data-f>26 pallets · without reservation</dd>
+          <dt>Delivered</dt><dd contenteditable="true" spellcheck="false" data-f>4 September 2026, 15:12 (UTC+2)</dd>
+          <dt>Location · device</dt><dd contenteditable="true" spellcheck="false" data-f>51.2302 N · 4.4160 E · ±6 m</dd>
+        </dl>
+        <div class="doc-acties"><button class="xbtn red" type="button" id="tamper23"><span>Let someone type 23 later</span></button><p class="doc-foot"><svg aria-hidden="true"><use href="#i-edit"/></svg>or change a value yourself, as someone might edit a copy, export or PDF weeks later</p></div>
+      </div>
+      <div class="glass lade">
+        <div class="kop"><span class="lbl">PROOF · <b class="lade-anker">ANCHOR</b></span><span class="st ok" id="ladeSt">unchanged</span></div>
+        <h3>Example · fictional record</h3>
+        <div class="verdict" id="verdictBlok">
+          <p class="kt-verdict ok" id="verdict" role="status">unchanged</p>
+          <p class="vsub" id="verdictSub">This is exactly what was recorded on 4 September at 15:13 (UTC+2), signed by both driver and recipient.</p>
+        </div>
+        <dl class="kv">
+          <dt>Recorded</dt><dd>4 September 2026 · 15:13:22 (UTC+2)</dd>
+          <dt>Timestamp</dt><dd>from an external service, within five minutes · for customer organisations also qualified per group (GLOBALTRUST), usually within 6 hours</dd>
+        </dl>
+        <dl class="kv vd-hashes">
+          <dt>Anchor</dt><dd><code class="vd-hash match lock" id="anchorHash">computing…</code></dd>
+          <dt>Current content</dt><dd><code class="vd-hash lock" id="liveHash">computing…</code></dd>
+        </dl>
+        <details class="zes-klap" id="zesKlap"><!-- the checks of the demo, not a question for the FAQ schema -->
+        <summary><span class="lbl zes">THE CHECKS</span><span class="zes-sum" id="zesSum">6 of 6 checks match</span><i aria-hidden="true">+</i></summary>
+        <div class="checkrows" id="checks">
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Content unchanged</b><span class="feit">sha-256 recomputed over the five fields, compared with the anchor</span><code class="bewijs">anchor <b data-h="anker">…</b> · now <b data-h="nu">…</b></code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The sha-256 over the five fields is exactly the fingerprint in the anchor. The same bytes give the same 64 characters; finding different content with the same fingerprint is practically impossible with SHA-256.</p><p data-bad hidden>The five fields now give a different fingerprint from the anchor. One character of difference, 26 → 23, and the whole hash changes. Which field? See above in blue: {velden}.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Driver's signature</b><span class="feit">ed25519 · key on the driver's device</span><code class="bewijs">key 7f3a·91c2·e04b · signature 4b8e…0d17</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The Ed25519 signature matches the fingerprint and the key on the driver's device. That key is created on the device and never leaves it.</p><p data-bad hidden>The signature belongs to the original fingerprint, not to this content. Whoever changes the text has no signature from the driver over the new text.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Recipient's signature</b><span class="feit">ed25519 · key on the recipient's device</span><code class="bewijs">key c2d9·5a10·3be7 · signature 9a04…77be</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The recipient also signed the same fingerprint, with their own key on their own device. Two parties, one content.</p><p data-bad hidden>The recipient signed the original content. Nobody signed this changed version.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Timestamp on the group</b><span class="feit">rfc 3161 · 4 September 2026, 15:13:22 (UTC+2) · external timestamping service on the root of the group</span><code class="bewijs">timestamp no. 5D2C 9A41 7E03 · 2026-09-04T13:13:22Z</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>An external timestamping service signed the root of the group on 4 September 2026, 15:13:22 (UTC+2). Because the group contains records of a customer organisation, a qualified timestamp from GLOBALTRUST (eIDAS) was later added as well, with its own, later time, usually within six hours; this record is connected to it through its Merkle path. Nobody can move that moment earlier, not even Vidimus.</p><p data-bad hidden>The timestamp applies to the root that contains the original fingerprint. No timestamp exists for this content.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Is in the anchored group</b><span class="feit">merkle path recomputed to the root of the group</span><code class="bewijs">group 2026-09-04T13:10Z · 128 records · root 9e41…a7c3 · path 7 steps</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>Recomputing the Merkle path shows that this fingerprint is in the anchored root. That only works with exactly this fingerprint.</p><p data-bad hidden>With a different fingerprint, the Merkle path no longer leads to the root. So the content is not in the anchored group.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Ledger entry</b><span class="feit">hash chain · each entry hashes the previous one</span><code class="bewijs">entry 48,213 · previous entry 2c7f…e01a</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The root is in the ledger and each entry hashes the previous one. Changing one entry shows in every entry after it.</p><p data-bad hidden>The ledger only knows the original root. This content appears nowhere in the chain.</p></div></div>
+        </div>
+        </details>
+        <button class="xbtn" id="tamperReset" type="button"><span>Restore the original</span></button>
+      </div>
+    </div>
+      <p class="hb-demo-voet"><span class="kt-verdict ok">Unchanged</span> or <span class="kt-verdict bad">Changed</span>: that is all Vidimus says, not what changed and not by whom. <b>Vidimus does not judge, it compares.</b> Who is right is for the court to decide.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 2 · PRODUCT OVERVIEW: four lines + For software, with brackets above the tiles -->
 <section class="hb-sec hb-licht" id="producten" aria-labelledby="producten-h">
   <div class="hb-wrap">
@@ -389,7 +445,7 @@
   </div>
 </section>
 
-<!-- 4 · SEE FOR YOURSELF: the real check page, three ways to check, and the forgery demo (id="demo" stays) -->
+<!-- 4 · SEE FOR YOURSELF: the real check page and three ways to check (the forgery demo moved up, 15-12) -->
 <section class="hb-sec hb-licht" id="kijk" aria-labelledby="kijk-h">
   <div class="hb-wrap">
     <header class="hb-kop">
@@ -429,56 +485,6 @@
       </div>
     </div>
 
-    <div class="hb-demo" id="demo" role="region" aria-labelledby="demo-h">
-      <div class="hb-demo-kop">
-        <h3 id="demo-h">Try to forge it<b class="dot">.</b></h3>
-        <p>Change the number of pallets on this fictional consignment note and see what happens to the proof. Everything is computed live in your browser.</p>
-      </div>
-      <div class="demo-grid">
-      <div class="glass kaart" id="tamperDoc">
-        <div class="kop"><span class="lbl">CMR · AFL-2026-0913</span><span class="lbl">ORIGINAL · 04.09.2026</span></div>
-        <h3>Delivery — CMR</h3>
-        <p class="doc-sub">Kaai 913, Antwerp · signed by driver and recipient, each on their own device</p>
-        <dl class="kv" id="tamperFields" data-demo>
-          <dt>Sender</dt><dd contenteditable="true" spellcheck="false" data-f>Verhelst Transport BV</dd>
-          <dt>Recipient</dt><dd contenteditable="true" spellcheck="false" data-f>Nova Logistics NV</dd>
-          <dt>Packages</dt><dd contenteditable="true" spellcheck="false" data-f>26 pallets · without reservation</dd>
-          <dt>Delivered</dt><dd contenteditable="true" spellcheck="false" data-f>4 September 2026, 15:12 (UTC+2)</dd>
-          <dt>Location · device</dt><dd contenteditable="true" spellcheck="false" data-f>51.2302 N · 4.4160 E · ±6 m</dd>
-        </dl>
-        <div class="doc-acties"><button class="xbtn red" type="button" id="tamper23"><span>Let someone type 23 later</span></button><p class="doc-foot"><svg aria-hidden="true"><use href="#i-edit"/></svg>or change a value yourself, as someone might edit a copy, export or PDF weeks later</p></div>
-      </div>
-      <div class="glass lade">
-        <div class="kop"><span class="lbl">PROOF · <b class="lade-anker">ANCHOR</b></span><span class="st ok" id="ladeSt">unchanged</span></div>
-        <h3>Example · fictional record</h3>
-        <div class="verdict" id="verdictBlok">
-          <p class="kt-verdict ok" id="verdict" role="status">unchanged</p>
-          <p class="vsub" id="verdictSub">This is exactly what was recorded on 4 September at 15:13 (UTC+2), signed by both driver and recipient.</p>
-        </div>
-        <dl class="kv">
-          <dt>Recorded</dt><dd>4 September 2026 · 15:13:22 (UTC+2)</dd>
-          <dt>Timestamp</dt><dd>from an external service, within five minutes · for customer organisations also qualified per group (GLOBALTRUST), usually within 6 hours</dd>
-        </dl>
-        <dl class="kv vd-hashes">
-          <dt>Anchor</dt><dd><code class="vd-hash match lock" id="anchorHash">computing…</code></dd>
-          <dt>Current content</dt><dd><code class="vd-hash lock" id="liveHash">computing…</code></dd>
-        </dl>
-        <details class="zes-klap" id="zesKlap"><!-- the checks of the demo, not a question for the FAQ schema -->
-        <summary><span class="lbl zes">THE CHECKS</span><span class="zes-sum" id="zesSum">6 of 6 checks match</span><i aria-hidden="true">+</i></summary>
-        <div class="checkrows" id="checks">
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Content unchanged</b><span class="feit">sha-256 recomputed over the five fields, compared with the anchor</span><code class="bewijs">anchor <b data-h="anker">…</b> · now <b data-h="nu">…</b></code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The sha-256 over the five fields is exactly the fingerprint in the anchor. The same bytes give the same 64 characters; finding different content with the same fingerprint is practically impossible with SHA-256.</p><p data-bad hidden>The five fields now give a different fingerprint from the anchor. One character of difference, 26 → 23, and the whole hash changes. Which field? See above in blue: {velden}.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Driver's signature</b><span class="feit">ed25519 · key on the driver's device</span><code class="bewijs">key 7f3a·91c2·e04b · signature 4b8e…0d17</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The Ed25519 signature matches the fingerprint and the key on the driver's device. That key is created on the device and never leaves it.</p><p data-bad hidden>The signature belongs to the original fingerprint, not to this content. Whoever changes the text has no signature from the driver over the new text.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Recipient's signature</b><span class="feit">ed25519 · key on the recipient's device</span><code class="bewijs">key c2d9·5a10·3be7 · signature 9a04…77be</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The recipient also signed the same fingerprint, with their own key on their own device. Two parties, one content.</p><p data-bad hidden>The recipient signed the original content. Nobody signed this changed version.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Timestamp on the group</b><span class="feit">rfc 3161 · 4 September 2026, 15:13:22 (UTC+2) · external timestamping service on the root of the group</span><code class="bewijs">timestamp no. 5D2C 9A41 7E03 · 2026-09-04T13:13:22Z</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>An external timestamping service signed the root of the group on 4 September 2026, 15:13:22 (UTC+2). Because the group contains records of a customer organisation, a qualified timestamp from GLOBALTRUST (eIDAS) was later added as well, with its own, later time, usually within six hours; this record is connected to it through its Merkle path. Nobody can move that moment earlier, not even Vidimus.</p><p data-bad hidden>The timestamp applies to the root that contains the original fingerprint. No timestamp exists for this content.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Is in the anchored group</b><span class="feit">merkle path recomputed to the root of the group</span><code class="bewijs">group 2026-09-04T13:10Z · 128 records · root 9e41…a7c3 · path 7 steps</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>Recomputing the Merkle path shows that this fingerprint is in the anchored root. That only works with exactly this fingerprint.</p><p data-bad hidden>With a different fingerprint, the Merkle path no longer leads to the root. So the content is not in the anchored group.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Ledger entry</b><span class="feit">hash chain · each entry hashes the previous one</span><code class="bewijs">entry 48,213 · previous entry 2c7f…e01a</code></span><span class="st ok">matches</span><div class="chk-uitleg" hidden><p data-ok>The root is in the ledger and each entry hashes the previous one. Changing one entry shows in every entry after it.</p><p data-bad hidden>The ledger only knows the original root. This content appears nowhere in the chain.</p></div></div>
-        </div>
-        </details>
-        <button class="xbtn" id="tamperReset" type="button"><span>Restore the original</span></button>
-      </div>
-    </div>
-      <p class="hb-demo-voet"><span class="kt-verdict ok">Unchanged</span> or <span class="kt-verdict bad">Changed</span>: that is all Vidimus says, not what changed and not by whom. <b>Vidimus does not judge, it compares.</b> Who is right is for the court to decide.</p>
-    </div>
   </div>
 </section>
 

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="../home-origineel.css?v=20261028a">
 <link rel="stylesheet" href="../product.css?v=20261028a">
 <link rel="stylesheet" href="../menu.css?v=20261102a">
-<link rel="stylesheet" href="../hub.css?v=20261102a">
+<link rel="stylesheet" href="../hub.css?v=20261215a">
 <link rel="stylesheet" href="../held-motion.css?v=20261029a">
 <link rel="stylesheet" href="../beeld-motion.css?v=20261102c">
 <link rel="stylesheet" href="../taal.css?v=20261116a">
@@ -280,6 +280,62 @@
   </div>
 </section>
 
+<!-- 2 · PROBEER HET TE VERVALSEN (15-12, Oskar: hoger op de pagina, zoals in de korte versie besproken) -->
+<section class="hb-sec hb-licht hb-probeer" id="probeer" aria-labelledby="demo-h">
+  <div class="hb-wrap">
+    <div class="hb-demo" id="demo" role="region" aria-labelledby="demo-h">
+      <div class="hb-demo-kop">
+        <h3 id="demo-h">Vervals het<b class="dot">.</b></h3>
+        <p>Pas het aantal paletten op deze fictieve vrachtbrief aan en kijk wat er met het bewijs gebeurt. Alles wordt live in uw browser berekend.</p>
+      </div>
+      <div class="demo-grid">
+      <div class="glass kaart" id="tamperDoc">
+        <div class="kop"><span class="lbl">CMR · AFL-2026-0913</span><span class="lbl">ORIGINEEL · 04.09.2026</span></div>
+        <h3>Aflevering — CMR</h3>
+        <p class="doc-sub">Kaai 913, Antwerpen · getekend door chauffeur en ontvanger, elk op eigen toestel</p>
+        <dl class="kv" id="tamperFields" data-demo>
+          <dt>Afzender</dt><dd contenteditable="true" spellcheck="false" data-f>Verhelst Transport BV</dd>
+          <dt>Ontvanger</dt><dd contenteditable="true" spellcheck="false" data-f>Nova Logistics NV</dd>
+          <dt>Colli</dt><dd contenteditable="true" spellcheck="false" data-f>26 paletten · zonder voorbehoud</dd>
+          <dt>Afgeleverd</dt><dd contenteditable="true" spellcheck="false" data-f>4 september 2026, 15:12 (UTC+2)</dd>
+          <dt>Plaats · toestel</dt><dd contenteditable="true" spellcheck="false" data-f>51.2302 N · 4.4160 E · ±6 m</dd>
+        </dl>
+        <div class="doc-acties"><button class="xbtn red" type="button" id="tamper23"><span>Laat iemand later 23 typen</span></button><p class="doc-foot"><svg aria-hidden="true"><use href="#i-edit"/></svg>of verander zelf een waarde, zoals iemand weken later een kopie, export of pdf zou aanpassen</p></div>
+      </div>
+      <div class="glass lade">
+        <div class="kop"><span class="lbl">BEWIJS · <b class="lade-anker">ANKER</b></span><span class="st ok" id="ladeSt">ongewijzigd</span></div>
+        <h3>Voorbeeld · fictieve registratie</h3>
+        <div class="verdict" id="verdictBlok">
+          <p class="kt-verdict ok" id="verdict" role="status">ongewijzigd</p>
+          <p class="vsub" id="verdictSub">Dit is exact wat op 4 september om 15:13 (UTC+2) werd vastgelegd, getekend door chauffeur én ontvanger.</p>
+        </div>
+        <dl class="kv">
+          <dt>Vastgelegd</dt><dd>4 september 2026 · 15:13:22 (UTC+2)</dd>
+          <dt>Tijdstempel</dt><dd>van een externe dienst, binnen vijf minuten · voor klantorganisaties per groep ook gekwalificeerd (GLOBALTRUST), doorgaans binnen 6 uur</dd>
+        </dl>
+        <dl class="kv vd-hashes">
+          <dt>Anker</dt><dd><code class="vd-hash match lock" id="anchorHash">berekenen…</code></dd>
+          <dt>Huidige inhoud</dt><dd><code class="vd-hash lock" id="liveHash">berekenen…</code></dd>
+        </dl>
+        <details class="zes-klap" id="zesKlap"><!-- de controles van de demo, geen vraag voor het FAQ-schema -->
+        <summary><span class="lbl zes">DE CONTROLES</span><span class="zes-sum" id="zesSum">6 van 6 controles stemmen overeen</span><i aria-hidden="true">+</i></summary>
+        <div class="checkrows" id="checks">
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Inhoud ongewijzigd</b><span class="feit">sha-256 herrekend over de vijf velden, naast het anker gelegd</span><code class="bewijs">anker <b data-h="anker">…</b> · nu <b data-h="nu">…</b></code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De sha-256 over de vijf velden is exact de vingerafdruk in het anker. Dezelfde bytes geven dezelfde 64 tekens; een andere inhoud met dezelfde vingerafdruk vinden is met SHA-256 praktisch onmogelijk.</p><p data-bad hidden>De vijf velden geven nu een andere vingerafdruk dan het anker. Eén teken verschil, 26 → 23, en de hele hash verandert. Welk veld? Zie hierboven in blauw: {velden}.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Handtekening chauffeur</b><span class="feit">ed25519 · sleutel op het toestel van de chauffeur</span><code class="bewijs">sleutel 7f3a·91c2·e04b · handtekening 4b8e…0d17</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De Ed25519-handtekening stemt overeen met de vingerafdruk én met de sleutel die op het toestel van de chauffeur staat. Die sleutel wordt op het toestel gemaakt en verlaat het niet.</p><p data-bad hidden>De handtekening hoort bij de oorspronkelijke vingerafdruk, niet bij deze inhoud. Wie de tekst wijzigt, heeft geen handtekening van de chauffeur over de nieuwe tekst.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Handtekening ontvanger</b><span class="feit">ed25519 · sleutel op het toestel van de ontvanger</span><code class="bewijs">sleutel c2d9·5a10·3be7 · handtekening 9a04…77be</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Ook de ontvanger tekende dezelfde vingerafdruk, met een eigen sleutel op een eigen toestel. Twee partijen, één inhoud.</p><p data-bad hidden>De ontvanger tekende de oorspronkelijke inhoud. Deze gewijzigde versie is door niemand getekend.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Tijdstempel op de groep</b><span class="feit">rfc 3161 · 4 september 2026, 15:13:22 (UTC+2) · externe tijdstempeldienst op de wortel van de groep</span><code class="bewijs">tijdstempel nr. 5D2C 9A41 7E03 · 2026-09-04T13:13:22Z</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Een externe tijdstempeldienst tekende de wortel van de groep op 4 september 2026, 15:13:22 (UTC+2). Omdat de groep registraties van een klantorganisatie bevat, kwam er later ook een gekwalificeerde tijdstempel van GLOBALTRUST op (eIDAS), met een eigen, later tijdstip, doorgaans binnen zes uur; deze registratie is ermee verbonden via haar Merkle-pad. Niemand kan dat moment vervroegen, ook Vidimus niet.</p><p data-bad hidden>Het tijdstempel geldt voor de wortel waarin de oorspronkelijke vingerafdruk zit. Voor deze inhoud bestaat geen tijdstempel.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Zit in de verankerde groep</b><span class="feit">merkle-pad herrekend naar de wortel van de groep</span><code class="bewijs">groep 2026-09-04T13:10Z · 128 registraties · wortel 9e41…a7c3 · pad 7 stappen</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Via het Merkle-pad is herrekend dat deze vingerafdruk in de verankerde wortel zit. Dat lukt alleen met exact deze vingerafdruk.</p><p data-bad hidden>Met een andere vingerafdruk komt het Merkle-pad niet meer uit op de wortel. De inhoud zit dus niet in de verankerde groep.</p></div></div>
+          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Grootboekrecord</b><span class="feit">hash-keten · elk record hasht het vorige</span><code class="bewijs">record 48 213 · vorig record 2c7f…e01a</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De wortel staat in het grootboek en elk record hasht het vorige. Eén record aanpassen valt op in elk record erna.</p><p data-bad hidden>Het grootboek kent alleen de oorspronkelijke wortel. Deze inhoud komt nergens in de keten voor.</p></div></div>
+        </div>
+        </details>
+        <button class="xbtn" id="tamperReset" type="button"><span>Herstel origineel</span></button>
+      </div>
+    </div>
+      <p class="hb-demo-voet"><span class="kt-verdict ok">Ongewijzigd</span> of <span class="kt-verdict bad">Gewijzigd</span>: meer zegt Vidimus niet, niet wat er veranderde en niet door wie. <b>Vidimus oordeelt niet, het vergelijkt.</b> Wie gelijk heeft, beoordeelt de rechter.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 2 · PRODUCTOVERZICHT: vier lijnen + Voor software, met haakjes boven de tegels (studie §7 rij 8) -->
 <section class="hb-sec hb-licht" id="producten" aria-labelledby="producten-h">
   <div class="hb-wrap">
@@ -389,7 +445,7 @@
   </div>
 </section>
 
-<!-- 4 · KIJK ZELF: de echte controlepagina, drie manieren om na te kijken, en de vervals-demo (id="demo" blijft) -->
+<!-- 4 · KIJK ZELF: de echte controlepagina en drie manieren om na te kijken (de vervals-demo staat sinds 15-12 hoger) -->
 <section class="hb-sec hb-licht" id="kijk" aria-labelledby="kijk-h">
   <div class="hb-wrap">
     <header class="hb-kop">
@@ -429,56 +485,6 @@
       </div>
     </div>
 
-    <div class="hb-demo" id="demo" role="region" aria-labelledby="demo-h">
-      <div class="hb-demo-kop">
-        <h3 id="demo-h">Vervals het<b class="dot">.</b></h3>
-        <p>Pas het aantal paletten op deze fictieve vrachtbrief aan en kijk wat er met het bewijs gebeurt. Alles wordt live in uw browser berekend.</p>
-      </div>
-      <div class="demo-grid">
-      <div class="glass kaart" id="tamperDoc">
-        <div class="kop"><span class="lbl">CMR · AFL-2026-0913</span><span class="lbl">ORIGINEEL · 04.09.2026</span></div>
-        <h3>Aflevering — CMR</h3>
-        <p class="doc-sub">Kaai 913, Antwerpen · getekend door chauffeur en ontvanger, elk op eigen toestel</p>
-        <dl class="kv" id="tamperFields" data-demo>
-          <dt>Afzender</dt><dd contenteditable="true" spellcheck="false" data-f>Verhelst Transport BV</dd>
-          <dt>Ontvanger</dt><dd contenteditable="true" spellcheck="false" data-f>Nova Logistics NV</dd>
-          <dt>Colli</dt><dd contenteditable="true" spellcheck="false" data-f>26 paletten · zonder voorbehoud</dd>
-          <dt>Afgeleverd</dt><dd contenteditable="true" spellcheck="false" data-f>4 september 2026, 15:12 (UTC+2)</dd>
-          <dt>Plaats · toestel</dt><dd contenteditable="true" spellcheck="false" data-f>51.2302 N · 4.4160 E · ±6 m</dd>
-        </dl>
-        <div class="doc-acties"><button class="xbtn red" type="button" id="tamper23"><span>Laat iemand later 23 typen</span></button><p class="doc-foot"><svg aria-hidden="true"><use href="#i-edit"/></svg>of verander zelf een waarde, zoals iemand weken later een kopie, export of pdf zou aanpassen</p></div>
-      </div>
-      <div class="glass lade">
-        <div class="kop"><span class="lbl">BEWIJS · <b class="lade-anker">ANKER</b></span><span class="st ok" id="ladeSt">ongewijzigd</span></div>
-        <h3>Voorbeeld · fictieve registratie</h3>
-        <div class="verdict" id="verdictBlok">
-          <p class="kt-verdict ok" id="verdict" role="status">ongewijzigd</p>
-          <p class="vsub" id="verdictSub">Dit is exact wat op 4 september om 15:13 (UTC+2) werd vastgelegd, getekend door chauffeur én ontvanger.</p>
-        </div>
-        <dl class="kv">
-          <dt>Vastgelegd</dt><dd>4 september 2026 · 15:13:22 (UTC+2)</dd>
-          <dt>Tijdstempel</dt><dd>van een externe dienst, binnen vijf minuten · voor klantorganisaties per groep ook gekwalificeerd (GLOBALTRUST), doorgaans binnen 6 uur</dd>
-        </dl>
-        <dl class="kv vd-hashes">
-          <dt>Anker</dt><dd><code class="vd-hash match lock" id="anchorHash">berekenen…</code></dd>
-          <dt>Huidige inhoud</dt><dd><code class="vd-hash lock" id="liveHash">berekenen…</code></dd>
-        </dl>
-        <details class="zes-klap" id="zesKlap"><!-- de controles van de demo, geen vraag voor het FAQ-schema -->
-        <summary><span class="lbl zes">DE CONTROLES</span><span class="zes-sum" id="zesSum">6 van 6 controles stemmen overeen</span><i aria-hidden="true">+</i></summary>
-        <div class="checkrows" id="checks">
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Inhoud ongewijzigd</b><span class="feit">sha-256 herrekend over de vijf velden, naast het anker gelegd</span><code class="bewijs">anker <b data-h="anker">…</b> · nu <b data-h="nu">…</b></code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De sha-256 over de vijf velden is exact de vingerafdruk in het anker. Dezelfde bytes geven dezelfde 64 tekens; een andere inhoud met dezelfde vingerafdruk vinden is met SHA-256 praktisch onmogelijk.</p><p data-bad hidden>De vijf velden geven nu een andere vingerafdruk dan het anker. Eén teken verschil, 26 → 23, en de hele hash verandert. Welk veld? Zie hierboven in blauw: {velden}.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Handtekening chauffeur</b><span class="feit">ed25519 · sleutel op het toestel van de chauffeur</span><code class="bewijs">sleutel 7f3a·91c2·e04b · handtekening 4b8e…0d17</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De Ed25519-handtekening stemt overeen met de vingerafdruk én met de sleutel die op het toestel van de chauffeur staat. Die sleutel wordt op het toestel gemaakt en verlaat het niet.</p><p data-bad hidden>De handtekening hoort bij de oorspronkelijke vingerafdruk, niet bij deze inhoud. Wie de tekst wijzigt, heeft geen handtekening van de chauffeur over de nieuwe tekst.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Handtekening ontvanger</b><span class="feit">ed25519 · sleutel op het toestel van de ontvanger</span><code class="bewijs">sleutel c2d9·5a10·3be7 · handtekening 9a04…77be</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Ook de ontvanger tekende dezelfde vingerafdruk, met een eigen sleutel op een eigen toestel. Twee partijen, één inhoud.</p><p data-bad hidden>De ontvanger tekende de oorspronkelijke inhoud. Deze gewijzigde versie is door niemand getekend.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Tijdstempel op de groep</b><span class="feit">rfc 3161 · 4 september 2026, 15:13:22 (UTC+2) · externe tijdstempeldienst op de wortel van de groep</span><code class="bewijs">tijdstempel nr. 5D2C 9A41 7E03 · 2026-09-04T13:13:22Z</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Een externe tijdstempeldienst tekende de wortel van de groep op 4 september 2026, 15:13:22 (UTC+2). Omdat de groep registraties van een klantorganisatie bevat, kwam er later ook een gekwalificeerde tijdstempel van GLOBALTRUST op (eIDAS), met een eigen, later tijdstip, doorgaans binnen zes uur; deze registratie is ermee verbonden via haar Merkle-pad. Niemand kan dat moment vervroegen, ook Vidimus niet.</p><p data-bad hidden>Het tijdstempel geldt voor de wortel waarin de oorspronkelijke vingerafdruk zit. Voor deze inhoud bestaat geen tijdstempel.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Zit in de verankerde groep</b><span class="feit">merkle-pad herrekend naar de wortel van de groep</span><code class="bewijs">groep 2026-09-04T13:10Z · 128 registraties · wortel 9e41…a7c3 · pad 7 stappen</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>Via het Merkle-pad is herrekend dat deze vingerafdruk in de verankerde wortel zit. Dat lukt alleen met exact deze vingerafdruk.</p><p data-bad hidden>Met een andere vingerafdruk komt het Merkle-pad niet meer uit op de wortel. De inhoud zit dus niet in de verankerde groep.</p></div></div>
-          <div class="checkrow klik" data-c role="button" tabindex="0" aria-expanded="false"><span><b>Grootboekrecord</b><span class="feit">hash-keten · elk record hasht het vorige</span><code class="bewijs">record 48 213 · vorig record 2c7f…e01a</code></span><span class="st ok">stemt overeen</span><div class="chk-uitleg" hidden><p data-ok>De wortel staat in het grootboek en elk record hasht het vorige. Eén record aanpassen valt op in elk record erna.</p><p data-bad hidden>Het grootboek kent alleen de oorspronkelijke wortel. Deze inhoud komt nergens in de keten voor.</p></div></div>
-        </div>
-        </details>
-        <button class="xbtn" id="tamperReset" type="button"><span>Herstel origineel</span></button>
-      </div>
-    </div>
-      <p class="hb-demo-voet"><span class="kt-verdict ok">Ongewijzigd</span> of <span class="kt-verdict bad">Gewijzigd</span>: meer zegt Vidimus niet, niet wat er veranderde en niet door wie. <b>Vidimus oordeelt niet, het vergelijkt.</b> Wie gelijk heeft, beoordeelt de rechter.</p>
-    </div>
   </div>
 </section>
 

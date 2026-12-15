@@ -225,6 +225,7 @@ html.js body.hub .rv { opacity: 1; transform: none; }
 
 /* de vervals-demo blijft zoals ze was; alleen haar kop en voet zijn nieuw */
 .hub .hb-demo { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line); }
+.hub .hb-probeer .hb-demo { margin-top: 0; padding-top: 0; border-top: 0; }   /* 15-12: eigen sectie onder de held */
 .hub .hb-demo-kop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(20px, 4vw, 56px); align-items: end; margin-bottom: clamp(20px, 2.6vw, 32px); }
 .hub .hb-demo-kop h3 { margin: 0; font-size: clamp(28px, 1rem + 1.6vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; }
 .hub .hb-demo-kop p { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
