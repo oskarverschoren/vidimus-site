@@ -1,4 +1,4 @@
-Contact: mailto:security@vo-initiatives.com
+Contact: mailto:oskar@vidimus.be
 Contact: https://vidimus.be/beveiliging.html
 Preferred-Languages: nl, en
 Canonical: https://vidimus.be/.well-known/security.txt

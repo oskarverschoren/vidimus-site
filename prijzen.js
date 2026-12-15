@@ -55,7 +55,7 @@
       : metJaar ? T.bespaart(eur(Math.round((s.maand - s.jaar) * 12)))
       : jaar && gratis ? T.geenZin : T.schatting;
     const tekst = T.mail(n, b, metJaar, $("#rBedrag").textContent);
-    $("#rMail").href = `mailto:oskar@vo-initiatives.com?subject=${encodeURIComponent(T.onderwerp(n, b))}&body=${encodeURIComponent(tekst)}`;
+    $("#rMail").href = `mailto:oskar@vidimus.be?subject=${encodeURIComponent(T.onderwerp(n, b))}&body=${encodeURIComponent(tekst)}`;
   }
   ["#rN", "#rB", "#rJ"].forEach((s) => $(s).addEventListener("input", reken));
   $("#rJ").addEventListener("change", reken);

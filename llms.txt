@@ -64,7 +64,7 @@
 - [Does WORM storage prove that nothing was changed?](https://vidimus.be/worm-storage-proof.html): Object Lock stops overwriting and deleting but cannot be recomputed by a third party; anchoring can; Vidimus does both (Object Lock in compliance mode, Hetzner Nuremberg)
 
 ## Contact
-oskar@vo-initiatives.com · +32 466 47 41 15 · book a call: https://cal.com/oskar-verschoren-vhygeu/15min · log in: https://app.vidimus.be/login
+oskar@vidimus.be · +32 466 47 41 15 · book a call: https://cal.com/oskar-verschoren-vhygeu/15min · log in: https://app.vidimus.be/login
 
 ## Explanation per part of the app
 - https://vidimus.be/help.html — short explainer videos (30–45 s) per screen: Start, Logbooks, Records, Proof, Partners, Chain, Integrations, Usage, Security. Also in the app via the Explain button next to each title.
