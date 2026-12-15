@@ -132,14 +132,6 @@
   },
   {
    "@type": "Question",
-   "name": "Is a fingerprint the same as encryption?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. SHA-256 turns the content into a fingerprint of 64 characters that belongs to exactly that content: whoever has the content can recompute it, and one character different gives a different fingerprint. Encryption is something else: your documents and photos are stored encrypted with AES-256-GCM, with a separate key per document."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "What if Vidimus stops?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -160,14 +152,6 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "No. Your TMS, WMS or ERP remains the source. Vidimus records and anchors the records that matter, through the app or an integration with the API. That integration is built by your vendor or your own IT, with a separate key per system."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What counts as one record?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "One recorded moment: a delivery, photo, inspection or document. Ten photos of the same delivery, with the signature, together make one record. Measurements from a sensor do not count separately."
    }
   }
  ]
@@ -235,8 +219,10 @@
 <main id="top">
 
 <!-- ══ 29/10/2026 · homepage as a hub: one proof layer, four product lines and For software.
-     Rhythm: dark (hero) · light (products) · dark (proof) · light (see for yourself, European check) · dark
-     (security) · light (examples, price, software, questions). English version 16/11/2026. ══ -->
+     Rhythm: dark (hero) · light (forge demo, products) · dark (proof) · light (check it yourself) · dark (security)
+     · light (questions, founder) · dark (closing). English version 16/11/2026.
+     15/12/2026: calmer, from 12 to 9 sections: no repeats, 'See for yourself' + 'European check' merged,
+     examples and 'For software' removed from the homepage (both in the menu and footer). ══ -->
 
 <!-- 1 · HERO: the hub, one sentence, two buttons, and a real check as proof bar -->
 <section class="hb-held" aria-labelledby="hero-h">
@@ -261,11 +247,7 @@
         <a class="xbtn red" href="https://app.vidimus.be/verbind"><span>Connect your AI</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="xbtn hb-ghost" href="https://cal.com/oskar-verschoren-vhygeu/15min"><span>Book 15 minutes</span></a>
       </div>
-      <ul class="hb-specs" aria-label="The technology behind every record">
-        <li>SHA-256</li><li>Ed25519</li><li>ML-DSA</li><li>ML-KEM</li><li>RFC 3161</li><li>eIDAS per group</li><li>Bitcoin</li><li>EU</li>
-      </ul>
-      <p class="hb-micro">Connect Claude, ChatGPT or another AI and say “Start the integration with Vidimus.” It proposes what to record and waits for your yes. First 100 records a month at no cost. <a href="https://app.vidimus.be/aanmelden">Or start without AI</a> · <a href="#demo">try to forge a consignment note</a></p>
-      <div class="hb-winkels"><span>On the job with the app</span><a href="https://apps.apple.com/be/app/vidimus/id6807447618" rel="noopener noreferrer"><img src="assets/badges/app-store-nl.svg" width="120" height="40" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=be.vidimus.app" rel="noopener noreferrer"><img src="assets/badges/google-play-nl.png" width="134" height="52" alt="Get it on Google Play"></a></div>
+      <p class="hb-micro">Works with Claude, ChatGPT and other AIs: it proposes what to record and waits for your yes. <a href="https://app.vidimus.be/aanmelden">Or start without AI</a></p>
     </div>
   </div>
   <div class="hb-wrap hb-balk-wrap">
@@ -377,22 +359,6 @@
         <p class="pl-voet"><span><b>10 objects</b> a year at no cost · receiving always at no cost</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></p>
       </li>
     </ul>
-    <a class="hb-prive" href="private.html">
-      <span class="hb-prive-tekst">
-        <em>Vidimus Private <span class="pr-opbouw">On request</span></em>
-        <b>A dedicated environment for those who cannot or will not use a shared platform; timestamps and anchors come from outside.</b>
-        <i>See Vidimus Private<svg aria-hidden="true"><use href="#i-arrow"/></svg></i>
-      </span>
-      <span class="hb-prive-beeld"><img src="assets/illustratie/prive-900.webp" srcset="assets/illustratie/prive-900.webp 900w, assets/illustratie/prive-1800.webp 1800w" sizes="(max-width: 720px) 92vw, 400px" width="900" height="763" alt="" loading="lazy" decoding="async"></span>
-    </a>
-    <a class="pl-soft hb-soft" href="partners.html"><em>Vidimus for software</em><b>Are you building a TMS, WMS or ERP?</b><span>Deliver proof in your own product through the partner API: referral, reseller or integrator.</span><i>Become a partner<svg aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
-    <h3 class="hb-inbegrepen-kop" id="inbegrepen-h">Included with every record, in every line</h3>
-    <ul class="hb-inbegrepen" aria-labelledby="inbegrepen-h">
-      <li><svg aria-hidden="true"><use href="#i-scherm"/></svg><b>Public check page</b><span>for your counterparty, without an account</span></li>
-      <li><svg aria-hidden="true"><use href="#i-zip"/></svg><b>Evidence bundle</b><span>a zip with content, signatures and timestamps</span></li>
-      <li><svg aria-hidden="true"><use href="#i-code"/></svg><b>Recomputable without Vidimus</b><span>with verify_bundle.py, openssl or EU DSS</span></li>
-      <li><svg aria-hidden="true"><use href="#i-server"/></svg><b>Servers in the EU</b><span>Hetzner, Nuremberg, encrypted per organisation</span></li>
-    </ul>
   </div>
 </section>
 
@@ -418,7 +384,7 @@
         <span class="hb-stap-ico" aria-hidden="true"><svg><use href="#i-sleutel"/></svg></span>
         <span class="hb-stap-nr">02 · signature</span>
         <h3>Ed25519 <small>+ ML-DSA</small></h3>
-        <p>Signed with the key of the device or of your system. If the recipient co-signs, they do so with their own key on their own phone. Vidimus adds a post-quantum signature alongside it (ML-DSA, FIPS 204) that binds the fingerprint, who signed and that signature together.</p>
+        <p>Signed with the key of the device or of your system; a recipient co-signs with their own key. Vidimus adds a post-quantum signature (ML-DSA, FIPS 204).</p>
         <code>key per device · + ML-DSA, post-quantum</code>
       </li>
       <li class="hb-stap">
@@ -440,70 +406,26 @@
   </div>
 </section>
 
-<!-- 4 · SEE FOR YOURSELF: the real check page and three ways to check (the forgery demo moved up, 15-12) -->
-<section class="hb-sec hb-licht" id="kijk" aria-labelledby="kijk-h">
-  <div class="hb-wrap">
-    <header class="hb-kop">
-      <h2 id="kijk-h">See for yourself<b class="dot">.</b> <span class="thin">Without an account.</span></h2>
-      <p class="hb-sub">Every record has a public check page. This one is real: a demo record from Vidimus itself, a delivery of 18 pallets of frozen goods.</p>
-    </header>
-    <div class="hb-kijk">
-      <figure class="hb-v">
-        <div class="hb-v-balk" aria-hidden="true"><span class="hb-v-dots"><i></i><i></i><i></i></span><span class="hb-v-url">app.vidimus.be/v/reg_18838643120d</span></div>
-        <div class="hb-v-in">
-          <p class="hb-v-st"><i class="hb-dot" aria-hidden="true"></i>unchanged</p>
-          <p class="hb-v-tel">9 of 9 checks match</p>
-          <ul class="hb-v-rijen">
-            <li><b>Content</b><span>sha-256 · fingerprint</span><em>matches</em></li>
-            <li><b>In the anchored group</b><span>Merkle path to the root</span><em>matches</em></li>
-            <li><b>Source signature</b><span>Ed25519 · system key</span><em>matches</em></li>
-            <li><b>Vidimus signature</b><span>Ed25519 · on the bundle</span><em>matches</em></li>
-            <li><b>Ledger</b><span>hash chain · entry 105</span><em>matches</em></li>
-            <li><b>Timestamp</b><span>Sectigo · RFC 3161 · 17:38:38 (UTC+2)</span><em>matches</em></li>
-            <li><b>Qualified timestamp</b><span>GLOBALTRUST · eIDAS · 17:38:56 (UTC+2)</span><em>matches</em></li>
-            <li><b>Bitcoin</b><span>OpenTimestamps · in a block</span><em>matches</em></li>
-          </ul>
-        </div>
-        <figcaption>This demo record belongs to Vidimus itself; the qualified timestamp was requested manually here. For customer organisations it follows per group, usually within six hours.</figcaption>
-      </figure>
-      <div class="hb-drie">
-        <h3>Three ways to check</h3>
-        <ol>
-          <li><b>In the browser</b><span>The check page recomputes it. No account, no app.</span><code>app.vidimus.be/v/{record}</code></li>
-          <li><b>With the evidence bundle</b><span>A zip with content, signatures, Merkle path and timestamps, plus a small script.</span><code>python3 verify_bundle.py bundel.zip</code></li>
-          <li><b>With EU DSS</b><span>The European Commission's software reads the Evidence Record.</span><code>bewijs.ers · PASSED</code></li>
-        </ol>
-        <div class="hb-acties">
-          <a class="xbtn red" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open the check page</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="hb-link" href="verify-it-yourself.html">Verify it yourself, step by step<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- 5 · EUROPEAN CHECK: GLOBALTRUST per group, EU DSS PASSED, scoped as on /technology -->
-<section class="hb-sec hb-licht hb-eu" id="europees" aria-labelledby="eu-h">
+<!-- 4 · CHECK IT YOURSELF (15/12: 'See for yourself' and 'European check' as one section) -->
+<section class="hb-sec hb-licht hb-eu" id="kijk" aria-labelledby="kijk-h">
   <div class="hb-wrap hb-eu-grid">
     <figure class="hb-eu-beeld">
       <img class="hb-eu-ill" src="assets/illustratie/controle-1600.webp" srcset="assets/illustratie/controle-1200.webp 1200w, assets/illustratie/controle-1600.webp 1600w, assets/illustratie/controle-2400.webp 2400w, assets/illustratie/controle-3200.webp 3200w" sizes="(max-width: 900px) 100vw, 56vw" width="1600" height="1000" alt="Three people check a record with a large magnifying glass; above it a tick, on the right a laptop with a tick, and at the back the core with the anchor" loading="lazy" decoding="async">
       <img class="hb-eu-dss" src="assets/eu/dss-passed-kaart.webp" width="1600" height="570" alt="Outcome in DSS, the European Commission's software: Evidence Record bewijs.ers, indication PASSED, with vingerafdruk-invoer.json as scope" loading="lazy" decoding="async">
     </figure>
-    <div class="hb-eu-tekst">
-      <h2 id="eu-h">European check<b class="dot">.</b> <span class="thin">With the Commission's software.</span></h2>
-      <p class="hb-sub">For customer organisations, each group of records gets a qualified timestamp from GLOBALTRUST (eIDAS); your record is connected to it through its Merkle path. In DSS, the Evidence Record of our demo record gives PASSED.</p>
-      <dl class="hb-spec">
-        <div><dt>Timestamp</dt><dd>GLOBALTRUST · qualified (eIDAS) · per group, for customer organisations</dd></div>
-        <div><dt>Trusted list</dt><dd>status granted on the EU list, set by the Austrian supervisory body</dd></div>
-        <div><dt>EU DSS</dt><dd>Evidence Record (RFC 4998) · <span class="ok">PASSED</span></dd></div>
-        <div><dt>Check it yourself</dt><dd><a href="assets/eu/demo/bewijs.ers" download="vidimus-demo-bewijs.ers"><svg aria-hidden="true"><use href="#i-down"/></svg>bewijs.ers</a> <a href="assets/eu/demo/vingerafdruk-invoer.json" download="vidimus-demo-vingerafdruk-invoer.json"><svg aria-hidden="true"><use href="#i-down"/></svg>vingerafdruk-invoer.json</a></dd></div>
-      </dl>
-      <p class="hb-noot">A technical check, not an approval or certification of Vidimus. The online DSS is a Commission demo environment.</p>
-      <div class="hb-links">
-        <a class="hb-link" href="verify-it-yourself.html#officieel">How to do it, step by step<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="legal.html">What it proves and what it does not<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="hb-eu-tekst hb-drie">
+      <h2 id="kijk-h">Check it yourself<b class="dot">.</b> <span class="thin">Without an account.</span></h2>
+      <p class="hb-sub">Anyone can check a record, in three ways. The last two work without Vidimus.</p>
+      <ol>
+        <li><b>In the browser</b><span>The public check page recomputes the record. No account, no app.</span><code>app.vidimus.be/v/{record}</code></li>
+        <li><b>With the evidence bundle</b><span>A zip with content, signatures and timestamps, plus a small open-source script.</span><code>python3 verify_bundle.py bundle.zip</code></li>
+        <li><b>With EU DSS</b><span>The European Commission's software reads the Evidence Record of the qualified timestamp (GLOBALTRUST, eIDAS).</span><code>bewijs.ers · PASSED</code></li>
+      </ol>
+      <div class="hb-acties">
+        <a class="xbtn red" href="https://app.vidimus.be/v/reg_18838643120d"><span>Open a real check page</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hb-link" href="verify-it-yourself.html">Step by step<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <p class="hb-noot">A technical check, not an approval or certification of Vidimus. The online DSS is a Commission demo environment.</p>
     </div>
   </div>
 </section>
@@ -522,62 +444,9 @@
       <div><dt>AES-256-GCM</dt><dd><b>Encrypted per document</b>Every document and every photo with its own key, wrapped under your organisation's key.</dd></div>
       <div><dt>WORM · Object Lock</dt><dd><b>Compliance mode</b>During the retention period, the storage allows no deletion or overwriting, not even at the request of Vidimus.</dd></div>
       <div><dt>EU · Nuremberg</dt><dd><b>Servers at Hetzner</b>Content stays in the EU. Only fingerprints go to the timestamping services.</dd></div>
-      <div><dt>Confidential</dt><dd><b>Only you have the key</b>In a confidential logbook, the device encrypts everything before sending.</dd></div>
-      <div><dt>Access</dt><dd><b>Two-step verification</b>Twelve-hour sessions and a separate key per system, revocable at any time.</dd></div>
-      <div><dt>Backup</dt><dd><b>Every night, thirty days</b>Encrypted to storage with Object Lock. We test the recovery every quarter.</dd></div>
-      <div><dt>Post-quantum · ML-DSA</dt><dd><b>Two signatures per record</b>Next to Ed25519, an ML-DSA-65 signature (FIPS 204), on older records too.</dd></div>
       <div><dt>NIS2 · CCB</dt><dd><b>Registered as an important entity</b>With the Centre for Cybersecurity Belgium. We report a significant incident within 24 hours.</dd></div>
     </dl>
     <a class="hb-link licht" href="security.html">Everything about security and your data<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
-</section>
-
-<!-- 7 · EXAMPLES: six records, compact rows; each row links to its use case -->
-<section class="hb-sec hb-licht" id="voorbeelden" aria-labelledby="vb-h">
-  <div class="hb-wrap">
-    <header class="hb-kop">
-      <h2 id="vb-h">One proof for everything <span class="thin">you record</span><b class="dot">.</b></h2>
-      <p class="hb-sub">A delivery or a web page: to Vidimus it is a record, with the same recording and the same check. Six examples.</p>
-    </header>
-    <ul class="hb-vb">
-      <li><a href="disputed-delivery-cmr.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-box"/></svg></span><span class="hb-vb-soort">Delivery</span><b>26 pallets, signed by driver and recipient.</b><span class="hb-vb-voet"><code>9e41…a7c3</code><em>unchanged</em></span></a></li>
-      <li><a href="equipment-handover-damage.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-camera"/></svg></span><span class="hb-vb-soort">Damage photo</span><b>The dent, photographed at the return, with location and time.</b><span class="hb-vb-voet"><code>4b8e…0d17</code><em>unchanged</em></span></a></li>
-      <li><a href="proving-extra-work.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-doc"/></svg></span><span class="hb-vb-soort">Document</span><b>A signed document, exactly as it was that day.</b><span class="hb-vb-voet"><code>c2d9…5a10</code><em>unchanged</em></span></a></li>
-      <li><a href="record-a-web-page.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-web"/></svg></span><span class="hb-vb-soort">Web page</span><b>Terms and price as they were online at 14:02 (UTC+2).</b><span class="hb-vb-voet"><code>7f3a…e04b</code><em>unchanged</em></span></a></li>
-      <li><a href="cold-chain-record.html"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-meter"/></svg></span><span class="hb-vb-soort">Measurement</span><b>The temperature in the cold store, as the sensor sent it.</b><span class="hb-vb-voet"><code>2c7f…e01a</code><em>unchanged</em></span></a></li>
-      <li><a href="how-it-works.html#databank"><span class="hb-vb-ico" aria-hidden="true"><svg><use href="#i-db"/></svg></span><span class="hb-vb-soort">Database</span><b>The state of your order table at midnight, as a fingerprint.</b><span class="hb-vb-voet"><code>5d2c…9a41</code><em>unchanged</em></span></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 9a · FOR SOFTWARE: partner API, OpenAPI and the hosted MCP server, only what is live -->
-<section class="hb-sec hb-licht" id="software" aria-labelledby="sw-h">
-  <div class="hb-wrap hb-sw">
-    <div class="hb-sw-tekst">
-      <h2 id="sw-h">For software<b class="dot">,</b> <span class="thin">and for agents.</span></h2>
-      <p class="hb-sub">Are you building a TMS, WMS or ERP? Deliver proof in your own product through the partner API. Each system gets its own key, revocable at any time.</p>
-      <ul class="hb-sw-feiten">
-        <li><code>REST · JSON</code><span>OpenAPI at app.vidimus.be/openapi.json</span></li>
-        <li><code>MCP</code><span>a hosted MCP server at app.vidimus.be/mcp, with your system's key</span></li>
-        <li><code>/verify</code><span>public check of a record, without a key</span></li>
-      </ul>
-      <div class="hb-links">
-        <a class="hb-link" href="partners.html">Become a partner<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="https://app.vidimus.be/docs">API reference<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hb-link" href="for-ai-agents.html">For AI agents<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <figure class="hb-code">
-      <figcaption>Checking a record, without a key</figcaption>
-<pre><code><span class="p">$</span> curl https://app.vidimus.be/verify/reg_18838643120d
-
-<span class="k">"checks"</span>: {
-  <span class="k">"hash"</span>: <span class="t">true</span>,       <span class="k">"merkle"</span>: <span class="t">true</span>,
-  <span class="k">"signature"</span>: <span class="t">true</span>,  <span class="k">"platform_signature"</span>: <span class="t">true</span>,
-  <span class="k">"ledger"</span>: <span class="t">true</span>,     <span class="k">"tsa"</span>: <span class="t">true</span>,
-  <span class="k">"qualified_tsa"</span>: <span class="t">true</span>,  <span class="k">"bitcoin"</span>: <span class="t">true</span>
-}</code></pre>
-    </figure>
   </div>
 </section>
 
@@ -591,11 +460,9 @@
     </header>
     <div class="vragen">
       <details><summary>Does a court accept this?</summary><p>The court weighs all evidence freely. Your record is connected to the root of its group through hash computations you can recompute yourself (Merkle path, Evidence Record). If that group contains records of a customer organisation, that root carries a qualified timestamp from GLOBALTRUST. For that timestamp, the presumption that date and time are accurate applies throughout the EU (eIDAS, Art. 41(2)); the record therefore existed no later than that time. Whether the presumption also applies to this record is for the court to assess. Vidimus shows what was recorded; who is right is for the court to decide.</p></details>
-      <details><summary>Is a fingerprint the same as encryption?</summary><p>No. SHA-256 turns the content into a fingerprint of 64 characters that belongs to exactly that content: whoever has the content can recompute it, and one character different gives a different fingerprint. Encryption is something else: your documents and photos are stored encrypted with AES-256-GCM, with a separate key per document.</p></details>
       <details><summary>What if Vidimus stops?</summary><p>If Vidimus stops voluntarily, we announce it at least ninety days in advance and you can take everything with you during that period; in a bankruptcy, the bankruptcy trustee decides. Your bundles remain verifiable: you can check every evidence bundle without Vidimus, with a small script or with the European Commission's software.</p></details>
       <details><summary>Can Vidimus read my data?</summary><p>In a regular logbook, everything is stored encrypted on servers in the EU, with a separate key per organisation. Our server opens your content only when the service needs it, such as to display, search or create an evidence bundle, and every opening appears in your access log. Do you want Vidimus to be technically unable to read anything as well? Choose a confidential logbook: the phone or your system encrypts everything before sending and only you have the key. Vidimus then sees the fingerprint and a short envelope (type, reference, source and time), not the content. You do not need to install anything; you keep one recovery file.</p></details>
       <details><summary>Do I have to replace my software?</summary><p>No. Your TMS, WMS or ERP remains the source. Vidimus records and anchors the records that matter, through the app or an integration with the API. That integration is built by your vendor or your own IT, with a separate key per system.</p></details>
-      <details><summary>What counts as one record?</summary><p>One recorded moment: a delivery, photo, inspection or document. Ten photos of the same delivery, with the signature, together make one record. Measurements from a sensor do not count separately.</p></details>
     </div>
   </div>
 </section>
@@ -608,7 +475,6 @@
       <img src="assets/oskar.jpg" width="132" height="165" alt="Oskar Verschoren, founder of Vidimus" loading="lazy" decoding="async">
       <figure>
         <blockquote>"We put our name and face to what we build. <span>You do not call a support desk — you call the person who built it.</span>"</blockquote>
-        <p class="dc-note">And if we are not there? Your bundles remain verifiable: every bundle can be checked without Vidimus, and backups go encrypted every night to storage with Object Lock. A reply within one working day is standard; an SLA with fixed response times is possible with an annual contract.</p>
         <figcaption><b>Oskar Verschoren</b> · founder · VO Initiatives BV · Antwerp<br>Every start followed up personally, from the first integration to the first anchor</figcaption>
       </figure>
       <div class="foundr-contact">
