@@ -13,13 +13,13 @@
     ? (x) => "€" + x.toLocaleString("en-GB", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 })
     : (x) => P.eur(x).replace(/\./g, " ");   // duizendtallen met een smalle spatie, zoals elders op de site
   const T = Object.freeze(EN ? {
-    gratisDeel: "a month: within the free tier", vastJaar: "a month, fixed for 12 months", perMaand: "a month",
-    reg: (n, g) => `${n} records${g ? `, the first ${g} free` : ""}`,
-    bron: (n, b) => `${n} ${b === 1 ? "sensor or logger" : "sensors or loggers"}, the first free`,
-    minimum: (m) => `Topped up to the minimum of ${m}`, jaar: "Annual contract, 2 months free",
+    gratisDeel: "a month: within the no-cost tier", vastJaar: "a month, fixed for 12 months", perMaand: "a month",
+    reg: (n, g) => `${n} records${g ? `, the first ${g} at no cost` : ""}`,
+    bron: (n, b) => `${n} ${b === 1 ? "sensor or logger" : "sensors or loggers"}, the first at no cost`,
+    minimum: (m) => `Topped up to the minimum of ${m}`, jaar: "Annual contract, 2 months at no cost",
     offerte: "Above one million records a month, we prepare a quote together.",
     bespaart: (x) => `You save ${x} a year. Extra use is settled each quarter.`,
-    geenZin: "Within the free tier, an annual contract makes no sense.", schatting: "An estimate. You always pay for what you actually use.",
+    geenZin: "Within the no-cost tier, an annual contract makes no sense.", schatting: "An estimate. You always pay for what you actually use.",
     mail: (n, b, jaar, prijs) => `Hello Oskar,\n\nPlease send me a quote for this set-up:\n- Records per month: ${aantal(n)}\n- Sensors or loggers: ${aantal(b)}\n- Contract: ${jaar ? "annual contract" : "monthly"}\n- Indicative price: ${prijs} a month, excl. VAT\n\nMy company and phone number:\n`,
     onderwerp: (n, b) => `Vidimus quote: ${aantal(n)} records, ${aantal(b)} ${b === 1 ? "sensor" : "sensors"}`,
   } : {

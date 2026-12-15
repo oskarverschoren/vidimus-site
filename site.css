@@ -589,6 +589,10 @@ a.go:hover svg { transform: translateX(3px); }
   .sec-head .idx { grid-column: 1; grid-row: auto; padding-top: 0; }
   .sec-head h2, .disp { overflow-wrap: break-word; hyphens: auto; }
 }
+/* 15/12: kleinste telefoons (< 360 px): de knop toont alleen "Start"; schermlezers lezen de hele tekst */
+@media (max-width: 359px) {
+  header.site .top-start-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 /* 29/09: code op een telefoon afbreken in plaats van opzij te laten vegen */
 @media (max-width: 600px) { .codecard, .ai-pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
 

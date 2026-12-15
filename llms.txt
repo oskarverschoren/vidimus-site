@@ -8,7 +8,7 @@
 - Outcome of a check: "unchanged" or "changed"; per check "matches" or "differs". Vidimus does not say what changed, not by whom, and not who is right.
 - A logbook is a series of records of one kind (for example "Leveringen Halle", deliveries at Halle). What another system keeps itself is called that system's history; it sits in the same system as the data.
 - Counterparties (customer, insurer, expert, court) check for themselves, without an account; with the evidence bundle even entirely without Vidimus.
-- Price: first 100 records a month free; then €0.08 per record, cheaper per tier down to €0.003; sensor or logger €15 a month (first one free, unlimited measurements); minimum €19 a month once you pay anything; excl. VAT.
+- Price: first 100 records a month at no cost; then €0.08 per record, cheaper per tier down to €0.003; sensor or logger €15 a month (first one at no cost, unlimited measurements); minimum €19 a month once you pay anything; excl. VAT.
 - Start: real records start once a director has identified their company with the Belgian eID (eID mandate, once); after that, a first logbook in a few minutes. The app and sign-up are in Dutch.
 - Data: servers and storage in the EU (Hetzner, Germany), encrypted per organisation; in a confidential logbook only the customer holds the key and Vidimus sees the fingerprint and a short envelope (type, reference, source, time).
 - Not: Vidimus is not an e-CMR platform and not a notary; it works alongside your e-CMR, TMS or ERP.
@@ -27,8 +27,8 @@
 ## Pages
 - [Home](https://vidimus.be/): the anchoring layer for your data as a hub: four product lines and For software, how the proof works (SHA-256, Ed25519, RFC 3161 within five minutes, per group a qualified timestamp from GLOBALTRUST for customer organisations, Bitcoin via OpenTimestamps), a real check page and the forgery demo, European check (EU DSS), security and hosting (AES-256-GCM, Object Lock, Nuremberg), examples, pricing with price calculator, questions, the founder
 - Products (one proof, four product lines):
-  - [Vidimus App](https://vidimus.be/app.html): records on the spot in the app (photos, location, signature of both parties on their own phone), such as deliveries and CMRs, damage, handovers and inspections; the first 100 records a month free
-  - [Vidimus Sensor](https://vidimus.be/sensor.html): sensors, loggers, meters and weighbridges send measurements via the API (POST /measurements); each measurement recorded and anchored separately; €15 per device per month with at least one measurement, the first one free, unlimited measurements
+  - [Vidimus App](https://vidimus.be/app.html): records on the spot in the app (photos, location, signature of both parties on their own phone), such as deliveries and CMRs, damage, handovers and inspections; the first 100 records a month at no cost
+  - [Vidimus Sensor](https://vidimus.be/sensor.html): sensors, loggers, meters and weighbridges send measurements via the API (POST /measurements); each measurement recorded and anchored separately; €15 per device per month with at least one measurement, the first one at no cost, unlimited measurements
   - [Vidimus Data](https://vidimus.be/data.html): snapshots of databases and folders (fingerprints computed at the customer, content stays with the customer), web pages as proof; automatic every night and comparing a database after an incident are in development
   - [Vidimus Product Passport](https://vidimus.be/product-passport.html): records the line of an object (code with QR label, events, handovers signed by holder and recipient); Vidimus does not issue an official EU battery passport or digital product passport
   - [Vidimus Private](https://vidimus.be/private.html): on request; a dedicated environment for one organisation: its own keys, its own address, timestamps and anchors from outside
@@ -60,7 +60,7 @@
 - [How do you show after a hack that your database was not changed?](https://vidimus.be/database-proof-after-hack.html): only with an anchored snapshot from before the incident (fingerprint per row or file, computed at the customer); comparing per file today, per row in development
 - [What does a qualified timestamp (eIDAS) prove?](https://vidimus.be/qualified-timestamp-eidas.html): legal presumption of accurate date and time and unchanged data (Art. 41(2)); at Vidimus from GLOBALTRUST, per group, only for groups with records from customer organisations; not who made the document
 - [Refrigeration system hacked: what can you still show afterwards?](https://vidimus.be/refrigeration-system-hacked.html): after the cyberattack on refrigeration systems in November 2026; what the FASFC (the Belgian food safety agency) asks, what you should secure better, and what measurements from a separate logger do and do not show; Vidimus does not stop an attack
-- [Temperature logger as proof for insurer and GDP audit](https://vidimus.be/temperature-logger-proof.html): each measurement anchored separately within five minutes; does not replace calibration; €15 per device per month, the first one free
+- [Temperature logger as proof for insurer and GDP audit](https://vidimus.be/temperature-logger-proof.html): each measurement anchored separately within five minutes; does not replace calibration; €15 per device per month, the first one at no cost
 - [Does WORM storage prove that nothing was changed?](https://vidimus.be/worm-storage-proof.html): Object Lock stops overwriting and deleting but cannot be recomputed by a third party; anchoring can; Vidimus does both (Object Lock in compliance mode, Hetzner Nuremberg)
 
 ## Contact
