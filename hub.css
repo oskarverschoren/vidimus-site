@@ -417,5 +417,16 @@ html.js body.hub .rv { opacity: 1; transform: none; }
   .hub .hb-vb a:hover, .hub .hb-spots a:hover, .hub .hb-link:hover svg, .hub .hb-balk:hover .hb-balk-ga svg { transform: none; }
 }
 
-/* sprongen (#demo, #producten, …) landen onder de vaste kopbalk */
+/* 16/12: 'Uw AI richt het in' vervangt de vier productkaarten: tekst links, Blender-agents rechts (illustraties/agents.py) */
+.hub .hb-ai .hb-eu-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.hub .hb-ai .hb-eu-beeld { margin: 0; }
+.hub .hb-ai .hb-eu-ill { object-position: 96% 50%; }
+.hub .hb-ai .hb-noot a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.hub .hb-ai .hb-noot a:hover { color: var(--hb-blauw); text-decoration-color: currentColor; }
+@media (max-width: 1000px) {
+  .hub .hb-ai .hb-eu-grid { grid-template-columns: minmax(0, 1fr); }
+  .hub .hb-ai .hb-eu-beeld { order: -1; }
+}
+
+/* sprongen (#demo, #begin, …) landen onder de vaste kopbalk */
 .hub main [id] { scroll-margin-top: 72px; }
