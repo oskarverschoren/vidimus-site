@@ -1,0 +1,86 @@
+/* ══ Crypto-roadmap (18/12/2026) · alleen /crypto-roadmap.html en /nl/crypto-roadmap.html, na product.css en prive.css ══
+   Eén eigen gedachte: de kaart (Blender-beeld met drie platformen) met labels erop, daarna dezelfde drie stappen als tijdlijn. */
+
+/* ── held: tekst boven, de kaart eronder over de volle breedte ── */
+.rm-held { position: relative; isolation: isolate; overflow: hidden; background: var(--pr-band); color: #fff; }
+.rm-held .wrap { position: relative; z-index: 2; padding-block: clamp(44px, 5.5vw, 80px) clamp(56px, 7vw, 104px); }
+.rm-held .pr-held-tekst { max-width: 760px; }
+.rm-held h1 { margin: 0; font-size: clamp(34px, 1.1rem + 3.2vw, 60px); font-weight: 500; letter-spacing: -.04em; line-height: 1.04; text-wrap: balance; }
+.rm-held h1 span { color: rgba(255, 255, 255, .62); }
+.rm-held h1 .dot { color: #7F93FF; }
+
+
+/* ── breukkaart: per bouwsteen ── */
+.rm-tabel { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: var(--pr-r-l); background: var(--card); border: 1px solid var(--line); box-shadow: var(--pr-schaduw); }
+.rm-tabel caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rm-tabel thead th { padding: 14px 20px; font-size: 13px; font-weight: 500; text-align: left; color: var(--ink-3); background: #F4F5F8; }
+.rm-tabel tbody th, .rm-tabel td { padding: 16px 20px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.rm-tabel tbody th { width: 22%; font-weight: 400; }
+.rm-tabel tbody th b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+.rm-tabel tbody th code { display: block; margin-top: 3px; font: 400 12.5px/1.4 var(--mono); color: var(--ink-3); }
+.rm-stand { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.rm-stand::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.rm-stand.klaar { background: #E7ECFF; color: #2438D6; }
+.rm-stand.gepland { background: #F1F2F5; color: #4A5368; }
+.rm-stand.leverancier { background: #FFF4E5; color: #8A4B00; }
+
+/* ── tijdlijn ── */
+.rm-tijd { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; }
+.rm-tijd::before { content: ""; position: absolute; top: 19px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #2438D6 0 25%, #C9D3FF 25% 100%); }
+.rm-tijd > li { position: relative; display: grid; align-content: start; gap: 8px; padding: 44px clamp(12px, 1.6vw, 24px) 0 0; }
+.rm-tijd > li::before { content: ""; position: absolute; top: 12px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid #9AABF5; }
+.rm-tijd > li.nu::before { background: #2438D6; border-color: #2438D6; box-shadow: 0 0 0 5px rgba(36, 56, 214, .18); }
+.rm-tijd .jaar { font: 500 15px/1 var(--mono); color: var(--ink-3); }
+.rm-tijd .nu .jaar { color: #2438D6; }
+.rm-tijd h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.rm-tijd ul { list-style: disc; margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* ── zo blijven we bij: vier regels ── */
+.rm-regels { counter-reset: r; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; overflow: hidden; border-radius: var(--pr-r-l); background: var(--card); border: 1px solid var(--line); box-shadow: var(--pr-schaduw); }
+.rm-regels li { counter-increment: r; display: grid; align-content: start; gap: 8px; padding: clamp(20px, 2.4vw, 30px); border-top: 1px solid var(--line); }
+.rm-regels li:nth-child(-n + 2) { border-top: 0; }
+.rm-regels li:nth-child(even) { border-left: 1px solid var(--line); }
+.rm-regels li::before { content: counter(r, decimal-leading-zero); font: 500 13px/1 var(--mono); color: #2438D6; }
+.rm-regels h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.rm-regels p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+.rm-bron { margin: 16px 0 0; max-width: 80ch; font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
+.rm-bron a { color: inherit; }
+
+@media (max-width: 960px) {
+  .rm-tijd { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .rm-tijd::before { top: 0; bottom: 0; left: 7px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, #2438D6 0 22%, #C9D3FF 22% 100%); }
+  .rm-tijd > li { padding: 0 0 0 36px; }
+  .rm-tijd > li::before { top: 0; }
+  .rm-regels { grid-template-columns: minmax(0, 1fr); }
+  .rm-regels li:nth-child(2) { border-top: 1px solid var(--line); }
+  .rm-regels li:nth-child(even) { border-left: 0; }
+}
+@media (max-width: 760px) {
+  .rm-tabel thead { display: none; }
+  .rm-tabel tbody tr { display: grid; border-top: 1px solid var(--line); }
+  .rm-tabel tbody th, .rm-tabel td { width: auto; border-top: 0; padding: 8px 18px; }
+  .rm-tabel tbody th { padding-top: 16px; }
+  .rm-tabel td:last-child { padding-bottom: 16px; }
+  .rm-tabel td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+}
+
+/* ── held: de lagen rond elke registratie en wat elke laag tegenhoudt (20/12/2026, i.p.v. een render) ── */
+.rm-held-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4.5vw, 72px); align-items: center; }
+.rm-lagen { margin: 0; }
+.rm-laag { padding: 10px 12px 12px; border: 1px solid rgba(127, 147, 255, .3); border-radius: 18px; background: rgba(127, 147, 255, .045); }
+.rm-laag .rm-laag { margin-top: 10px; border-radius: 14px; }
+.rm-laag.bouw { border-style: dashed; border-color: rgba(127, 147, 255, .5); }
+.rm-laag.pq { border-color: rgba(127, 147, 255, .75); }
+.rm-kop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 14px; line-height: 1.3; }
+.rm-kop b { font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.rm-kop code { font: 500 11.5px/1 var(--mono); color: #9DB0FF; }
+.rm-tag { margin-left: auto; padding: 3px 7px; border: 1px solid rgba(201, 211, 255, .4); border-radius: 999px; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #C9D3FF; white-space: nowrap; }
+.rm-tag.zacht { border-color: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .55); }
+.rm-tegen { margin: 3px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .8); }
+.rm-tegen i { font: 500 10.5px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .45); margin-right: 4px; }
+.rm-kern { margin-top: 10px; padding: 16px 12px; border-radius: 10px; background: #2438D6; color: #fff; font-size: 15px; font-weight: 600; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 10px 32px -8px rgba(36, 56, 214, .75); }
+.rm-lagen figcaption { margin-top: 14px; font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, .78); }
+.rm-lagen figcaption span { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255, 255, 255, .5); }
+@media (max-width: 1024px) { .rm-held-grid { grid-template-columns: minmax(0, 1fr); } .rm-lagen { max-width: 620px; } }
+@media (max-width: 480px) { .rm-laag { padding: 9px 9px 10px; } .rm-laag .rm-laag { margin-top: 8px; } }

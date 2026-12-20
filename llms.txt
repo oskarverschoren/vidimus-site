@@ -39,6 +39,7 @@
 - [Verify it yourself](https://vidimus.be/verify-it-yourself.html): checking an evidence bundle without Vidimus, step by step, for experts and auditors
 - [Legal](https://vidimus.be/legal.html): the chain of evidence for an auditor, lawyer or court: what it proves and what it does not
 - [Security](https://vidimus.be/security.html): EU hosting, encryption, keys, MFA, backups, incidents, what we do not have yet
+- [Crypto roadmap](https://vidimus.be/crypto-roadmap.html): per building block what quantum computers and AI could break, when, and how Vidimus switches algorithms without breaking old proof
 - [Questions](https://vidimus.be/questions.html): the hardest questions (court, eIDAS, GDPR, discontinuation, storage, SLA, liability)
 - [Partners](https://vidimus.be/partners.html): for software vendors (TMS, WMS, ERP, IoT): referral, reseller, integrator
 - Use cases (one product, each time a different dispute):

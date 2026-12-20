@@ -521,4 +521,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://vidimus.be/private.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/private.html"/>
   </url>
+  <url>
+    <loc>https://vidimus.be/crypto-roadmap.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/crypto-roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidimus.be/crypto-roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/crypto-roadmap.html"/>
+  </url>
+  <url>
+    <loc>https://vidimus.be/nl/crypto-roadmap.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://vidimus.be/nl/crypto-roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vidimus.be/crypto-roadmap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vidimus.be/crypto-roadmap.html"/>
+  </url>
 </urlset>
