@@ -196,6 +196,14 @@ html.js body.hub .rv { opacity: 1; transform: none; }
 .hub .hb-keten-voet a svg { width: 14px; height: 14px; }
 .hub .hb-keten-voet a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hub .hb-keten-voet a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: var(--hb-r-s); }
+/* crypto-agiliteit onder de vier poorten (20/12/2026): wat als een algoritme valt, met link naar de roadmap */
+.hub .hb-agiel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 14px 0 0; padding: 14px 18px; border: 1px solid rgba(127, 147, 255, .3); border-radius: 14px; background: rgba(127, 147, 255, .05); font-size: 15px; line-height: 1.5; color: var(--hb-wit-2); }
+.hub .hb-agiel-tag { padding: 5px 9px; border: 1px solid rgba(127, 147, 255, .45); border-radius: 999px; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #9DB0FF; white-space: nowrap; }
+.hub .hb-agiel-zin { flex: 1 1 360px; }
+.hub .hb-agiel a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--hb-link-op-navy); text-decoration: none; white-space: nowrap; }
+.hub .hb-agiel a svg { width: 14px; height: 14px; }
+.hub .hb-agiel a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hub .hb-agiel a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: var(--hb-r-s); }
 
 /* ── 4 · kijk zelf ───────────────────────────────────────────── */
 .hub .hb-kijk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 3.4vw, 48px); align-items: start; }
