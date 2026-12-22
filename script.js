@@ -61,7 +61,7 @@
           const y = c.y - i * step;
           if (y < -fs || y > H + fs) continue;
           const a = 0.08 * (1 - i / TRAIL);
-          ctx.fillStyle = i === 0 && Math.random() < 0.02 ? `rgba(30,79,216,${Math.max(a, 0.22)})` : `rgba(11,15,23,${a})`;
+          ctx.fillStyle = i === 0 && Math.random() < 0.02 ? `rgba(36, 56, 214,${Math.max(a, 0.22)})` : `rgba(11,15,23,${a})`;
           ctx.fillText(c.glyphs[i], c.x, y);
         }
         c.y += c.v * step;

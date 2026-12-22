@@ -399,7 +399,7 @@
 .lifeline .ev.shredded::before { background: var(--bad); }
 .lifeline .ev.nieuw { animation: rowIn 420ms var(--out); }
 .lifeline .ev.anker.nieuw { animation: ankerIn 640ms cubic-bezier(.2,.9,.25,1.15); }
-@keyframes ankerIn { 0% { transform: translateY(-14px) scale(.985); opacity: 0; box-shadow: 0 0 0 0 rgba(46, 107, 85, 0); } 55% { opacity: 1; box-shadow: 0 0 0 6px rgba(30, 79, 216, .16); } 100% { transform: none; box-shadow: var(--glass-shadow); } }
+@keyframes ankerIn { 0% { transform: translateY(-14px) scale(.985); opacity: 0; box-shadow: 0 0 0 0 rgba(46, 107, 85, 0); } 55% { opacity: 1; box-shadow: 0 0 0 6px rgba(36, 56, 214, .16); } 100% { transform: none; box-shadow: var(--glass-shadow); } }
 .lifeline .ev.anker.nieuw .hash { display: inline-block; clip-path: inset(0 100% 0 0); animation: wortelSchrijft 720ms steps(24) 260ms forwards; }
 @keyframes wortelSchrijft { to { clip-path: inset(0 0 0 0); } }
 .lifeline .ev.anker.nieuw::before { animation: ankerPunt 520ms cubic-bezier(.2,1.5,.4,1) 700ms both; }
@@ -862,7 +862,7 @@ a.terug:hover { color: var(--ink); }
 .mnd-stap b { display: block; font-weight: 600; font-size: 14px; } .mnd-stap > div > span { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; max-width: 66ch; }
 .mnd-stap[data-stap="2"] { opacity: .55; transition: opacity 200ms; } .mnd-flow.stap2 .mnd-stap[data-stap="2"] { opacity: 1; }
 .mnd-drop { display: grid; place-items: center; margin-top: 10px; padding: 22px 16px; border: 1.5px dashed var(--ink-3); border-radius: 12px; cursor: pointer; font-size: 13.5px; color: var(--ink-2); background: rgba(255, 255, 255, .5); transition: border-color 140ms, background 140ms; }
-.mnd-drop.over, .mnd-drop:hover { border-color: var(--vd-blue); background: rgba(30, 79, 216, .05); }
+.mnd-drop.over, .mnd-drop:hover { border-color: var(--vd-blue); background: rgba(36, 56, 214, .05); }
 
 .mnd-hist { margin-top: 12px; } .mnd-hist li { flex-direction: column; align-items: flex-start; gap: 2px; } .mnd-hist li span { font: 400 11.5px/1.5 var(--mono); color: var(--ink-3); }
 

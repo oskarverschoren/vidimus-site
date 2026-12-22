@@ -11,7 +11,7 @@
   --bg: #F5F6F8; --bg-2: #ECEEF2; --card: #FFFFFF;
   --ink: #0B0F17; --ink-2: #3A4150; --ink-3: #6B7382;
   --line: #E1E4EA; --line-2: #CDD2DB;
-  --act: #1E4FD8; --ok: #2E6B55; --bad: #B32340; --wait: #C7791A; --wait-bg: rgba(199, 121, 26, .14);
+  --act: #2438D6; --ok: #2E6B55; --bad: #B32340; --wait: #C7791A; --wait-bg: rgba(199, 121, 26, .14);
   --ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --out: cubic-bezier(.23, 1, .32, 1); --inout: cubic-bezier(.77, 0, .175, 1); --spring: cubic-bezier(.3, 1.35, .5, 1);
@@ -26,7 +26,7 @@
   /* aliassen voor bestaande scripts */
   --paper: var(--ink); --paper-dim: var(--ink-2); --dim: var(--ink-3);
   --void: var(--bg); --void-2: var(--card); --panel: var(--bg-2);
-  --red: var(--act); --red-deep: #173fb0; --green: var(--ok);
+  --red: var(--act); --red-deep: #1B2BA8; --green: var(--ok);
   --line-soft: var(--line); --ok-line: rgba(46, 107, 85, .35); --ok-bg: rgba(46, 107, 85, .06);
   --disp: var(--ui);
 }
@@ -42,7 +42,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .gridlines, .cursor { display: none; }
 .ambient { position: fixed; inset: -10%; z-index: -1; pointer-events: none; background:
-  radial-gradient(60% 50% at 12% 10%, rgba(30, 79, 216, .16), transparent 60%),
+  radial-gradient(60% 50% at 12% 10%, rgba(36, 56, 214, .16), transparent 60%),
   radial-gradient(50% 45% at 88% 18%, rgba(46, 107, 85, .13), transparent 60%),
   radial-gradient(35% 35% at 35% 55%, rgba(179, 35, 64, .05), transparent 70%),
   radial-gradient(70% 60% at 50% 100%, rgba(11, 15, 23, .06), transparent 60%),
@@ -118,7 +118,7 @@ header.site > * { display: flex; align-items: center; }
 .rg-toolbar input::placeholder { color: var(--ink-3); }
 .rg-toolbar select:focus, .rg-toolbar input:focus { outline: none; border-color: rgba(11, 15, 23, .35); background: #fff; }
 .rg-toolbar select.attn { border-color: var(--act); animation: attn 400ms ease-in-out 2; }
-@keyframes attn { 50% { box-shadow: 0 0 0 4px rgba(30, 79, 216, .18); } }
+@keyframes attn { 50% { box-shadow: 0 0 0 4px rgba(36, 56, 214, .18); } }
 .dc-btn { height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(11, 15, 23, .9); background: var(--ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 10px 24px -14px rgba(11, 15, 23, .6); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; transition: transform 160ms var(--out), background 140ms, color 140ms; }
 .dc-btn:active { transform: scale(.97); }
 .dc-btn:disabled { background: var(--bg-2); border-color: var(--bg-2); color: var(--ink-3); cursor: default; }
@@ -205,7 +205,7 @@ header.site > * { display: flex; align-items: center; }
 .drawer-body input[type=file] { height: auto; padding: 9px 12px; font: 400 12.5px/1.4 var(--mono); color: var(--ink-2); }
 .rc-in, .dc-drop textarea { width: 100%; min-height: 6rem; margin-top: 8px; background: rgba(255, 255, 255, .45); border: 1.5px dashed rgba(11, 15, 23, .18); border-radius: 12px; color: var(--ink); font: 400 12.5px/1.6 var(--mono); padding: 12px; resize: vertical; }
 .rc-in:focus, .dc-drop textarea:focus { outline: none; border-color: var(--ink); background: var(--card); }
-.rc-in.over { border-color: var(--act); background: rgba(30, 79, 216, .04); }
+.rc-in.over { border-color: var(--act); background: rgba(36, 56, 214, .04); }
 .cmp-hash { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
 .cmp-hash .k { font: 500 10px/1.4 var(--mono); letter-spacing: .14em; color: var(--ink-3); }
 .cmp-hash code { font-size: 12px; word-break: break-all; line-height: 1.6; color: var(--ink-2); }

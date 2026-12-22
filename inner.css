@@ -179,7 +179,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); background: transpa
 .cq-h i { font: 500 11px/1 var(--mono); letter-spacing: .14em; color: var(--red); font-style: normal; }
 .cq-num { display: grid; gap: 8px; }
 .cq-in { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(11, 15, 23, .16); background: #fff; transition: border-color 150ms, box-shadow 150ms; width: 100%; max-width: 100%; box-sizing: border-box; }
-.cq-in:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(30, 79, 216, .14); }
+.cq-in:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(36, 56, 214, .14); }
 .cq-in input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; padding: 0; margin: 0; font: 500 22px/1 var(--mono); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
 .cq-in input::-webkit-outer-spin-button, .cq-in input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .cq-in em { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); font-style: normal; white-space: nowrap; }
@@ -198,7 +198,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); background: transpa
 .cq-opt .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(11, 15, 23, .3); transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
 .cq-opt input:checked + .sw { background: var(--ink); }
 .cq-opt input:checked + .sw::after { transform: translateX(16px); }
-.cq-opt input:focus-visible + .sw { box-shadow: 0 0 0 3px rgba(30, 79, 216, .3); }
+.cq-opt input:focus-visible + .sw { box-shadow: 0 0 0 3px rgba(36, 56, 214, .3); }
 .cq-opt .txt { display: grid; gap: 2px; min-width: 0; }
 .cq-opt .txt b { font-weight: 600; font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
 .cq-opt .txt small { font-size: 12px; color: var(--ink-3); line-height: 1.4; }
@@ -211,7 +211,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); background: transpa
 .cq-seg span { display: grid; gap: 3px; text-align: center; padding: 10px 12px; border-radius: 11px; font-size: 14px; font-weight: 600; color: var(--ink-2); transition: background 160ms, box-shadow 160ms; }
 .cq-seg span small { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
 .cq-seg input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(11, 15, 23, .12), 0 6px 16px -10px rgba(11, 15, 23, .4); }
-.cq-seg input:focus-visible + span { box-shadow: 0 0 0 3px rgba(30, 79, 216, .3); }
+.cq-seg input:focus-visible + span { box-shadow: 0 0 0 3px rgba(36, 56, 214, .3); }
 .cq-bill { position: sticky; top: 84px; display: grid; gap: 14px; padding: 24px 24px 22px; border-radius: 22px; background: var(--ink); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 30px 60px -36px rgba(11, 15, 23, .7); }
 .cq-bill .lbl { color: rgba(255, 255, 255, .55); }
 .cq-total { display: flex; align-items: baseline; gap: 10px; }
